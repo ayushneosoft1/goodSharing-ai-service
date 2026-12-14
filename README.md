@@ -1,0 +1,1 @@
+# goodSharing-ai-service
