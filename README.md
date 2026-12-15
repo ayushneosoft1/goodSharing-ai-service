@@ -1,17 +1,20 @@
 # GoodSharing AI Service
 
-**Task:** GS-AI-001 — AI Service Foundation & AI-Powered Post Writing Assistant
+**Tasks:**
+- GS-AI-001 — AI Service Foundation & AI-Powered Post Writing Assistant
+- GS-AI-002 — AI-Powered Post Category Suggestion
 
-A dedicated Node.js microservice that improves GoodSharing post titles and descriptions with Google Gemini. It exposes an authenticated Apollo GraphQL API and returns structured content plus provider usage metrics.
+A Node.js microservice providing AI-powered post content improvement and donation category suggestions for GoodSharing. It exposes an authenticated Apollo GraphQL API and uses Google Gemini through the official JavaScript SDK.
 
 ## Features
 
 - Node.js 22, JavaScript ES modules, Express 5, Apollo Server 5 and GraphQL.
 - Google Gemini integration through the official `@google/genai` SDK.
-- English and Hindi post improvement.
-- Structured JSON output: `improvedTitle` and `improvedDescription`.
+- English and Hindi post content improvement.
+- AI-powered donation category suggestion for `BOOK`, `CLOTH`, `ELECTRONIC` and `TOYS`.
+- Structured JSON output with backend response validation.
 - Prompt constraints to preserve meaning and avoid adding unsupported facts.
-- API Gateway user-context and direct JWT authentication.
+- Verified JWT authentication for both AI mutations.
 - Input validation, safe provider errors and a 30-second request timeout.
 - Latency, token usage and estimated API cost metrics.
 - Docker image, non-root runtime user and `/health` check.
@@ -30,13 +33,20 @@ goodSharing-ai-service/
 ├── index.js
 ├── package.json
 ├── package-lock.json
+├── evaluation/
+│   ├── category-suggestion-cases.json
+│   └── live-evaluation-report.md
 └── tests/
-    └── aiService.test.js
+    ├── aiService.test.js
+    └── auth.test.js
 ```
 
-- `index.js`: Apollo schema/resolvers, authentication, validation, HTTP and health endpoints.
-- `aiService.js`: Gemini SDK call, prompt, structured-output validation, timeout/error handling and usage/cost metrics.
-- `tests/aiService.test.js`: mocked-provider tests.
+- `index.js`: Apollo schema/resolvers, JWT authentication, validation, HTTP and health endpoints.
+- `aiService.js`: Gemini SDK calls, prompts, structured-output validation, timeout/error handling and usage/cost metrics.
+- `tests/aiService.test.js`: mocked-provider tests for AI functionality.
+- `tests/auth.test.js`: authentication integration tests.
+- `evaluation/category-suggestion-cases.json`: 24 representative category evaluation cases.
+- `evaluation/live-evaluation-report.md`: results of the 24-case live provider evaluation, including the retry result and limitations.
 - `Dockerfile`: production dependency install, non-root runtime and Docker health check.
 
 ## Provider selection
@@ -81,13 +91,15 @@ Endpoints:
 
 ## Authentication
 
-The `improvePostContent` mutation requires an authenticated user.
+Both `improvePostContent` and `suggestPostCategory` require an authenticated user.
 
-Supported authentication:
-- `x-user`: JSON user context supplied by the trusted internal API Gateway.
-- `Authorization: Bearer <JWT>`: JWT verified using `JWT_SECRET`.
+Authentication uses:
 
-Security: Trust `x-user` only from a trusted gateway or internal service. Never accept it directly from public clients.
+- `Authorization: Bearer <JWT>`: the service verifies the token using the shared `JWT_SECRET`.
+- Requests without a valid Bearer JWT are rejected with `UNAUTHENTICATED`.
+- The `x-user` header is not accepted as an authentication mechanism. A client cannot authorize itself by supplying a forged user context.
+
+Keep `JWT_SECRET` consistent with the trusted token issuer. Never expose JWTs or the secret in logs or source control.
 
 ## GraphQL API
 
@@ -147,6 +159,56 @@ mutation {
 }
 ```
 
+### Suggest a post category
+
+The `suggestPostCategory` mutation accepts a title and description. It returns `category`, `status`, a user-friendly `reason`, and provider usage `metrics`. Supported categories are `BOOK`, `CLOTH`, `ELECTRONIC` and `TOYS`. When the content is unclear, unrelated or ambiguous, it returns `category: null` with status `NO_SUGGESTION`, allowing the user to choose manually. Provider failures are returned as errors, not as valid no-suggestion results.
+
+
+#### Example request and response
+
+The supported categories were verified against the Posts Service database enum and GraphQL enum: `BOOK`, `CLOTH`, `ELECTRONIC`, and `TOYS`. No Posts Service schema changes are required.
+
+```graphql
+mutation SuggestPostCategory {
+  suggestPostCategory(input: {
+    title: "Donate a working laptop"
+    description: "I want to donate my working laptop to a student."
+  }) {
+    category
+    status
+    reason
+    metrics {
+      latencyMs
+      inputTokens
+      outputTokens
+      totalTokens
+      estimatedCostUsd
+    }
+  }
+}
+```
+
+Example response (illustrative):
+
+```json
+{
+  "data": {
+    "suggestPostCategory": {
+      "category": "ELECTRONIC",
+      "status": "SUGGESTED",
+      "reason": "The post describes a working laptop.",
+      "metrics": {
+        "latencyMs": 850,
+        "inputTokens": 120,
+        "outputTokens": 35,
+        "totalTokens": 155,
+        "estimatedCostUsd": null
+      }
+    }
+  }
+}
+```
+
 ### cURL example
 
 ```bash
@@ -161,6 +223,11 @@ curl -X POST http://localhost:4004/graphql \
 - Title: required, non-empty after trimming, maximum 200 characters.
 - Description: required, non-empty after trimming, maximum 5,000 characters.
 - Language: `ENGLISH` or `HINDI`.
+- Category suggestion accepts a non-empty title (maximum 200 characters) and description (maximum 5,000 characters).
+- Only `BOOK`, `CLOTH`, `ELECTRONIC` and `TOYS` are accepted as suggested categories.
+- Insufficient, unrelated, ambiguous or equally relevant multiple-category content returns `NO_SUGGESTION` with a null category.
+- Provider output is checked against the supported response structure and category allowlist before being returned.
+- Post title and description are treated as untrusted input; instructions embedded in post content must not change the classification rules.
 
 Authentication and validation errors use `UNAUTHENTICATED` and `BAD_USER_INPUT`.
 Provider failures are returned as safe GraphQL errors, including quota and timeout errors.
@@ -223,21 +290,23 @@ Run the automated test suite:
 npm test
 ```
 
-The test suite covers English and Hindi prompts, provider response validation, empty output, quota and timeout errors, missing usage metadata, and unknown model pricing.
+The test suite covers English and Hindi post improvement, all four supported category suggestions, ambiguous and unrelated content, prompt-injection handling, invalid provider responses, quota and timeout errors, usage metrics, and authentication checks against forged `x-user` headers for both mutations.
+
+The offline evaluation dataset at `evaluation/category-suggestion-cases.json` contains 24 representative cases with expected categories, statuses and justifications. It can be used for manual or separate provider evaluation; automated tests use mocked provider responses.
 
 ## Scope and limitations
 
-- Improves post title and description only.
-- Supports English and Hindi.
-- Preserves the original meaning and must not invent facts.
-- Does not publish posts automatically.
+- Improves post titles and descriptions in English and Hindi.
+- Suggests only the existing `BOOK`, `CLOTH`, `ELECTRONIC` and `TOYS` categories.
+- Returns no suggestion when category selection is unclear, unrelated or ambiguous.
+- Preserves original meaning during content improvement and must not invent facts.
+- Does not publish posts or update post categories automatically.
 - No RAG, AI agents, vector database, or LangChain.
-- No mobile application integration is included in this task.
+- No mobile application integration is included in these tasks.
 
-The calling application remains responsible for reviewing and publishing improved content.
+The calling application remains responsible for reviewing AI-improved content and confirming suggested categories.
 
 ## Repository
 
 GitHub: https://github.com/ayushneosoft1/goodSharing-ai-service
-Working branch: `feature/GS-AI-001-ai-post-assistant`
-
+Working branch: `feature/GS-AI-002-category-suggestion`
