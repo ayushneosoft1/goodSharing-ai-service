@@ -4,13 +4,38 @@ import { ApolloServer } from "@apollo/server";
 import { expressMiddleware } from "@as-integrations/express5";
 import express from "express";
 import jwt from "jsonwebtoken";
+import { pathToFileURL } from "node:url";
 import { GraphQLError } from "graphql";
-import { improvePostContent as improveWithAI } from "./aiService.js";
+import { improvePostContent as improveWithAI, suggestPostCategory as suggestCategoryWithAI } from "./aiService.js";
 
 const typeDefs = `#graphql
   enum ContentLanguage {
     ENGLISH
     HINDI
+  }
+
+  enum PostCategory {
+    BOOK
+    CLOTH
+    ELECTRONIC
+    TOYS
+  }
+
+  enum CategorySuggestionStatus {
+    SUGGESTED
+    NO_SUGGESTION
+  }
+
+  input SuggestPostCategoryInput {
+    title: String!
+    description: String!
+  }
+
+  type SuggestPostCategoryResult {
+    category: PostCategory
+    status: CategorySuggestionStatus!
+    reason: String!
+    metrics: AIUsageMetrics!
   }
 
   input ImprovePostContentInput {
@@ -42,6 +67,10 @@ const typeDefs = `#graphql
     improvePostContent(
       input: ImprovePostContentInput!
     ): ImprovePostContentResult!
+
+    suggestPostCategory(
+      input: SuggestPostCategoryInput!
+    ): SuggestPostCategoryResult!
   }
 `;
 
@@ -51,6 +80,56 @@ const resolvers = {
   },
 
   Mutation: {
+    suggestPostCategory: async (_, { input }, context) => {
+      if (!context?.user) {
+        throw new GraphQLError("Unauthorized", {
+          extensions: { code: "UNAUTHENTICATED" },
+        });
+      }
+
+      const title = input.title.trim();
+      const description = input.description.trim();
+
+      if (!title) {
+        throw new GraphQLError("Post title cannot be empty", {
+          extensions: { code: "BAD_USER_INPUT" },
+        });
+      }
+
+      if (!description) {
+        throw new GraphQLError("Post description cannot be empty", {
+          extensions: { code: "BAD_USER_INPUT" },
+        });
+      }
+
+      if (title.length > 200) {
+        throw new GraphQLError("Post title cannot exceed 200 characters", {
+          extensions: { code: "BAD_USER_INPUT" },
+        });
+      }
+
+      if (description.length > 5000) {
+        throw new GraphQLError("Post description cannot exceed 5000 characters", {
+          extensions: { code: "BAD_USER_INPUT" },
+        });
+      }
+
+      try {
+        return await suggestCategoryWithAI({ title, description });
+      } catch (error) {
+        const message = error.message || "AI provider request failed";
+        const code = message.includes("invalid category response")
+          ? "AI_INVALID_RESPONSE"
+          : message.includes("quota")
+            ? "AI_QUOTA_EXCEEDED"
+            : message.includes("timed out")
+              ? "AI_PROVIDER_TIMEOUT"
+              : "AI_PROVIDER_ERROR";
+
+        throw new GraphQLError(message, { extensions: { code } });
+      }
+    },
+
     improvePostContent: async (_, { input }, context) => {
       if (!context?.user) {
         throw new GraphQLError("Unauthorized", { extensions: { code: "UNAUTHENTICATED" } });
@@ -99,7 +178,9 @@ const server = new ApolloServer({
   includeStacktraceInErrorResponses: false,
 });
 
-async function startServer() {
+export async function startServer({
+  port = Number(process.env.PORT) || 4004,
+} = {}) {
   try {
     await server.start();
 
@@ -115,41 +196,19 @@ async function startServer() {
       express.json(),
       expressMiddleware(server, {
         context: async ({ req }) => {
-          // Case 1: Request comes from API Gateway
-          const xUser = req.headers["x-user"];
-
-          if (xUser) {
-            try {
-              const user = JSON.parse(xUser);
-
-              if (
-                user &&
-                typeof user === "object" &&
-                !Array.isArray(user)
-              ) {
-                return { user };
-              }
-
-              return { user: null };
-            } catch {
-              return { user: null };
-            }
-          }
-
-          // Case 2: Direct request with JWT
           const authHeader = req.headers.authorization;
 
-          if (!authHeader) {
+          if (
+            typeof authHeader !== "string" ||
+            !/^Bearer\s+\S+$/i.test(authHeader) ||
+            !process.env.JWT_SECRET
+          ) {
             return { user: null };
           }
 
           try {
-            const token = authHeader.startsWith("Bearer ")
-              ? authHeader.substring(7)
-              : authHeader;
-
+            const token = authHeader.replace(/^Bearer\s+/i, "");
             const user = jwt.verify(token, process.env.JWT_SECRET);
-
             return { user };
           } catch {
             return { user: null };
@@ -158,17 +217,37 @@ async function startServer() {
       }),
     );
 
-    const port = Number(process.env.PORT) || 4004;
-
-    app.listen(port, "0.0.0.0", () => {
-      console.log(`AI Service running on port ${port}`);
-      console.log(`GraphQL endpoint: http://localhost:${port}/graphql`);
-      console.log(`Health endpoint: http://localhost:${port}/health`);
+    const httpServer = app.listen(port, "0.0.0.0", () => {
+      const actualPort = httpServer.address().port;
+      console.log(`AI Service running on port ${actualPort}`);
+      console.log(`GraphQL endpoint: http://localhost:${actualPort}/graphql`);
+      console.log(`Health endpoint: http://localhost:${actualPort}/health`);
     });
+
+    return {
+      httpServer,
+      stop: async () => {
+        await new Promise((resolve, reject) => {
+          httpServer.close((error) => {
+            if (error) reject(error);
+            else resolve();
+          });
+        });
+
+        await server.stop();
+      },
+    };
   } catch (error) {
-    console.error("Failed to start AI Service:", error);
-    process.exit(1);
+    console.error("Failed to start AI Service.");
+    throw error;
   }
 }
 
-startServer();
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  startServer().catch(() => {
+    process.exitCode = 1;
+  });
+}
