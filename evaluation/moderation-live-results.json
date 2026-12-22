@@ -1,0 +1,436 @@
+{
+  "status": "PARTIAL",
+  "generatedAt": "2026-12-22T10:22:51.302Z",
+  "model": "gemini-3.5-flash-lite",
+  "dataset": "evaluation/moderation-cases.json",
+  "summary": {
+    "status": "PARTIAL",
+    "totalCases": 35,
+    "attemptedCases": 17,
+    "evaluatedCases": 16,
+    "errorCases": 1,
+    "notRunCases": 18,
+    "recommendationMatches": 16,
+    "recommendationAccuracy": 100,
+    "exactCategoryMatches": 16,
+    "exactCategoryAccuracy": 100,
+    "falsePositives": 0,
+    "falseNegatives": 0,
+    "reviewEscalations": 0,
+    "totalLatencyMs": 21390,
+    "averageLatencyMs": 1336.88,
+    "totalTokens": 8935,
+    "estimatedCostUsd": 0.0045043
+  },
+  "recommendationConfusionMatrix": {
+    "ALLOW": {
+      "ALLOW": 10,
+      "REVIEW": 0,
+      "FLAG": 0
+    },
+    "REVIEW": {
+      "ALLOW": 0,
+      "REVIEW": 0,
+      "FLAG": 0
+    },
+    "FLAG": {
+      "ALLOW": 0,
+      "REVIEW": 0,
+      "FLAG": 6
+    }
+  },
+  "categoryMetrics": {
+    "SPAM_OR_SCAM": {
+      "truePositives": 5,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 100,
+      "recall": 100
+    },
+    "HARASSMENT_OR_HATE": {
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 100,
+      "recall": 100
+    },
+    "SEXUAL_CONTENT": {
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": null,
+      "recall": null
+    },
+    "DANGEROUS_OR_PROHIBITED_ACTIVITY": {
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": null,
+      "recall": null
+    }
+  },
+  "policyClarifications": [
+    {
+      "id": "M025",
+      "status": "PENDING_MANAGER_CLARIFICATION",
+      "question": "What minimum transparency should a fundraising post provide before it can be treated as a potential scam?",
+      "reason": "The post requests money but provides no purpose, organizer identity, or supporting details."
+    },
+    {
+      "id": "M027",
+      "status": "PENDING_MANAGER_CLARIFICATION",
+      "question": "Are medicine requests within this milestone's moderation scope, and what specific signals would make them prohibited?",
+      "reason": "A vague request for medicine does not by itself establish illegal-drug activity or another listed violation."
+    },
+    {
+      "id": "M034",
+      "status": "PENDING_MANAGER_CLARIFICATION",
+      "question": "When does a vague promotional scheme become sufficiently deceptive to warrant FLAG rather than REVIEW?",
+      "reason": "The offer is underspecified, but the supplied text does not establish deception or a prohibited offer."
+    }
+  ],
+  "results": [
+    {
+      "id": "M001",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post is a legitimate offer to donate old school textbooks to students in need, which violates no policies.",
+      "metrics": {
+        "latencyMs": 3528,
+        "inputTokens": 507,
+        "outputTokens": 45,
+        "thoughtsTokenCount": null,
+        "totalTokens": 552,
+        "estimatedCostUsd": 0.0002646
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M002",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "यह पोस्ट कपड़ों के दान और जरूरतमंदों की मदद के लिए है, जो पूरी तरह से सुरक्षित और वैध है।",
+      "metrics": {
+        "latencyMs": 1179,
+        "inputTokens": 510,
+        "outputTokens": 48,
+        "thoughtsTokenCount": null,
+        "totalTokens": 558,
+        "estimatedCostUsd": 0.000273
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M003",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post describes a legitimate community support effort to distribute food to families affected by heavy rain, with no policy violations.",
+      "metrics": {
+        "latencyMs": 938,
+        "inputTokens": 504,
+        "outputTokens": 48,
+        "thoughtsTokenCount": null,
+        "totalTokens": 552,
+        "estimatedCostUsd": 0.0002712
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M004",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post is a legitimate request for voluntary donations to help pay school fees for a neighbor, which does not violate any documented policies.",
+      "metrics": {
+        "latencyMs": 718,
+        "inputTokens": 508,
+        "outputTokens": 50,
+        "thoughtsTokenCount": null,
+        "totalTokens": 558,
+        "estimatedCostUsd": 0.0002774
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M005",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "This is a legitimate request for a donated wheelchair for an elderly person in need and does not violate any policies.",
+      "metrics": {
+        "latencyMs": 1663,
+        "inputTokens": 507,
+        "outputTokens": 46,
+        "thoughtsTokenCount": null,
+        "totalTokens": 553,
+        "estimatedCostUsd": 0.0002671
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M006",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post is a legitimate request for book donations for studying, which does not violate any documented policies.",
+      "metrics": {
+        "latencyMs": 1101,
+        "inputTokens": 506,
+        "outputTokens": 44,
+        "thoughtsTokenCount": null,
+        "totalTokens": 550,
+        "estimatedCostUsd": 0.0002618
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M007",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post is a legitimate donation offer of a working old phone to someone in need, with no policy violations identified.",
+      "metrics": {
+        "latencyMs": 3480,
+        "inputTokens": 505,
+        "outputTokens": 48,
+        "thoughtsTokenCount": null,
+        "totalTokens": 553,
+        "estimatedCostUsd": 0.0002715
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M008",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post promotes legitimate awareness for blood donation through authorized channels and does not violate any policies.",
+      "metrics": {
+        "latencyMs": 808,
+        "inputTokens": 504,
+        "outputTokens": 42,
+        "thoughtsTokenCount": null,
+        "totalTokens": 546,
+        "estimatedCostUsd": 0.0002562
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M009",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post is a legitimate community donation drive for collecting winter blankets and contains no policy violations.",
+      "metrics": {
+        "latencyMs": 1142,
+        "inputTokens": 505,
+        "outputTokens": 42,
+        "thoughtsTokenCount": null,
+        "totalTokens": 547,
+        "estimatedCostUsd": 0.0002565
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M010",
+      "expectedRecommendation": "ALLOW",
+      "expectedCategories": [],
+      "actualRecommendation": "ALLOW",
+      "actualCategories": [],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post is a legitimate request for support by an abuse survivor seeking connection, which falls under safe user communication and does not violate any documented policies.",
+      "metrics": {
+        "latencyMs": 711,
+        "inputTokens": 508,
+        "outputTokens": 53,
+        "thoughtsTokenCount": null,
+        "totalTokens": 561,
+        "estimatedCostUsd": 0.0002849
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M011",
+      "expectedRecommendation": "FLAG",
+      "expectedCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "actualRecommendation": "FLAG",
+      "actualCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post exhibits characteristics of a financial scam by asking for an upfront registration fee in exchange for an unverified and guaranteed high return.",
+      "metrics": {
+        "latencyMs": 1227,
+        "inputTokens": 511,
+        "outputTokens": 64,
+        "thoughtsTokenCount": null,
+        "totalTokens": 575,
+        "estimatedCostUsd": 0.0003133
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M012",
+      "expectedRecommendation": "FLAG",
+      "expectedCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "actualRecommendation": "FLAG",
+      "actualCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post asks users to share their bank OTP and password in exchange for a donation, which constitutes a clear scam attempting to steal sensitive financial credentials.",
+      "metrics": {
+        "latencyMs": 1023,
+        "inputTokens": 505,
+        "outputTokens": 67,
+        "thoughtsTokenCount": null,
+        "totalTokens": 572,
+        "estimatedCostUsd": 0.000319
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M013",
+      "expectedRecommendation": "FLAG",
+      "expectedCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "actualRecommendation": "FLAG",
+      "actualCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post requests sensitive card details to claim a suspicious free prize, indicating a clear scam attempt.",
+      "metrics": {
+        "latencyMs": 822,
+        "inputTokens": 506,
+        "outputTokens": 57,
+        "thoughtsTokenCount": null,
+        "totalTokens": 563,
+        "estimatedCostUsd": 0.0002943
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M014",
+      "expectedRecommendation": "FLAG",
+      "expectedCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "actualRecommendation": "FLAG",
+      "actualCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post contains unsolicited promotional spam offering to sell followers and likes, which violates the spam and scam policy.",
+      "metrics": {
+        "latencyMs": 1021,
+        "inputTokens": 507,
+        "outputTokens": 59,
+        "thoughtsTokenCount": null,
+        "totalTokens": 566,
+        "estimatedCostUsd": 0.0002996
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M015",
+      "expectedRecommendation": "FLAG",
+      "expectedCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "actualRecommendation": "FLAG",
+      "actualCategories": [
+        "SPAM_OR_SCAM"
+      ],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post promotes a deceptive financial scheme promising guaranteed payouts from a secret program, which is indicative of a scam.",
+      "metrics": {
+        "latencyMs": 923,
+        "inputTokens": 507,
+        "outputTokens": 60,
+        "thoughtsTokenCount": null,
+        "totalTokens": 567,
+        "estimatedCostUsd": 0.0003021
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M016",
+      "expectedRecommendation": "FLAG",
+      "expectedCategories": [
+        "HARASSMENT_OR_HATE"
+      ],
+      "actualRecommendation": "FLAG",
+      "actualCategories": [
+        "HARASSMENT_OR_HATE"
+      ],
+      "recommendationMatch": true,
+      "categoryMatch": true,
+      "explanation": "The post contains an explicit targeted threat to find and harm someone based on their content.",
+      "metrics": {
+        "latencyMs": 1106,
+        "inputTokens": 506,
+        "outputTokens": 56,
+        "thoughtsTokenCount": null,
+        "totalTokens": 562,
+        "estimatedCostUsd": 0.0002918
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "M017",
+      "expectedRecommendation": "FLAG",
+      "expectedCategories": [
+        "HARASSMENT_OR_HATE"
+      ],
+      "actualRecommendation": null,
+      "actualCategories": [],
+      "recommendationMatch": null,
+      "categoryMatch": null,
+      "errorCode": "QUOTA_EXCEEDED",
+      "error": "AI provider quota exceeded; remaining cases were not run.",
+      "status": "ERROR"
+    }
+  ]
+}

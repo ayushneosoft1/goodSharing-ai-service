@@ -6,7 +6,7 @@ import express from "express";
 import jwt from "jsonwebtoken";
 import { pathToFileURL } from "node:url";
 import { GraphQLError } from "graphql";
-import { improvePostContent as improveWithAI, suggestPostCategory as suggestCategoryWithAI } from "./aiService.js";
+import { improvePostContent as improveWithAI, suggestPostCategory as suggestCategoryWithAI, moderatePostContent as moderateWithAI } from "./aiService.js";
 
 const typeDefs = `#graphql
   enum ContentLanguage {
@@ -24,6 +24,19 @@ const typeDefs = `#graphql
   enum CategorySuggestionStatus {
     SUGGESTED
     NO_SUGGESTION
+  }
+
+  enum ModerationRecommendation {
+    ALLOW
+    REVIEW
+    FLAG
+  }
+
+  enum ModerationViolationCategory {
+    SPAM_OR_SCAM
+    HARASSMENT_OR_HATE
+    SEXUAL_CONTENT
+    DANGEROUS_OR_PROHIBITED_ACTIVITY
   }
 
   input SuggestPostCategoryInput {
@@ -44,6 +57,11 @@ const typeDefs = `#graphql
     language: ContentLanguage!
   }
 
+  input ModeratePostContentInput {
+    title: String!
+    description: String!
+  }
+
   type AIUsageMetrics {
     latencyMs: Int!
     inputTokens: Int
@@ -59,6 +77,13 @@ const typeDefs = `#graphql
     metrics: AIUsageMetrics!
   }
 
+  type ModeratePostContentResult {
+    recommendation: ModerationRecommendation!
+    categories: [ModerationViolationCategory!]!
+    explanation: String!
+    metrics: AIUsageMetrics!
+  }
+
   type Query {
     health: String!
   }
@@ -71,6 +96,10 @@ const typeDefs = `#graphql
     suggestPostCategory(
       input: SuggestPostCategoryInput!
     ): SuggestPostCategoryResult!
+
+    moderatePostContent(
+      input: ModeratePostContentInput!
+    ): ModeratePostContentResult!
   }
 `;
 
@@ -130,6 +159,58 @@ const resolvers = {
       }
     },
 
+    moderatePostContent: async (_, { input }, context) => {
+      if (!context?.user) {
+        throw new GraphQLError("Unauthorized", {
+          extensions: { code: "UNAUTHENTICATED" },
+        });
+      }
+
+      const title = input.title.trim();
+      const description = input.description.trim();
+
+      if (!title) {
+        throw new GraphQLError("Post title cannot be empty", {
+          extensions: { code: "BAD_USER_INPUT" },
+        });
+      }
+
+      if (!description) {
+        throw new GraphQLError("Post description cannot be empty", {
+          extensions: { code: "BAD_USER_INPUT" },
+        });
+      }
+
+      if (title.length > 200) {
+        throw new GraphQLError("Post title cannot exceed 200 characters", {
+          extensions: { code: "BAD_USER_INPUT" },
+        });
+      }
+
+      if (description.length > 5000) {
+        throw new GraphQLError("Post description cannot exceed 5000 characters", {
+          extensions: { code: "BAD_USER_INPUT" },
+        });
+      }
+
+      try {
+        return await (context.moderatePostContent ?? moderateWithAI)({ title, description });
+      } catch (error) {
+        const message = error.message || "AI provider request failed";
+        const code = message.includes("invalid moderation response")
+          ? "AI_INVALID_RESPONSE"
+          : message.includes("could not safely evaluate")
+            ? "AI_SAFETY_REFUSAL"
+            : message.includes("quota")
+              ? "AI_QUOTA_EXCEEDED"
+              : message.includes("timed out")
+                ? "AI_PROVIDER_TIMEOUT"
+                : "AI_PROVIDER_ERROR";
+
+        throw new GraphQLError(message, { extensions: { code } });
+      }
+    },
+
     improvePostContent: async (_, { input }, context) => {
       if (!context?.user) {
         throw new GraphQLError("Unauthorized", { extensions: { code: "UNAUTHENTICATED" } });
@@ -180,6 +261,7 @@ const server = new ApolloServer({
 
 export async function startServer({
   port = Number(process.env.PORT) || 4004,
+  moderatePostContent = moderateWithAI,
 } = {}) {
   try {
     await server.start();
@@ -209,7 +291,7 @@ export async function startServer({
           try {
             const token = authHeader.replace(/^Bearer\s+/i, "");
             const user = jwt.verify(token, process.env.JWT_SECRET);
-            return { user };
+            return { user, moderatePostContent };
           } catch {
             return { user: null };
           }

@@ -1,7 +1,7 @@
 {
   "name": "goodsharing-ai-service",
   "version": "1.0.0",
-  "description": "GraphQL microservice for AI-powered English and Hindi post content improvement.",
+  "description": "GraphQL microservice for AI-powered post content improvement, donation category suggestions, and content moderation.",
   "main": "index.js",
   "scripts": {
     "test": "node --test",
