@@ -24,3 +24,5 @@ coverage/
 # Build output
 dist/
 build/
+# Local pre-implementation backups
+backups/

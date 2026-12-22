@@ -3,8 +3,9 @@
 **Tasks:**
 - GS-AI-001 — AI Service Foundation & AI-Powered Post Writing Assistant
 - GS-AI-002 — AI-Powered Post Category Suggestion
+- GS-AI-003 — AI-Powered Post Content Moderation
 
-A Node.js microservice providing AI-powered post content improvement and donation category suggestions for GoodSharing. It exposes an authenticated Apollo GraphQL API and uses Google Gemini through the official JavaScript SDK.
+A Node.js microservice providing AI-powered post content improvement, donation category suggestions, and post content moderation for GoodSharing. It exposes an authenticated Apollo GraphQL API and uses Google Gemini through the official JavaScript SDK.
 
 ## Features
 
@@ -12,9 +13,10 @@ A Node.js microservice providing AI-powered post content improvement and donatio
 - Google Gemini integration through the official `@google/genai` SDK.
 - English and Hindi post content improvement.
 - AI-powered donation category suggestion for `BOOK`, `CLOTH`, `ELECTRONIC` and `TOYS`.
+- AI-powered post content moderation with `ALLOW`, `REVIEW` and `FLAG` recommendations.
 - Structured JSON output with backend response validation.
 - Prompt constraints to preserve meaning and avoid adding unsupported facts.
-- Verified JWT authentication for both AI mutations.
+- Verified JWT authentication for all three AI mutations.
 - Input validation, safe provider errors and a 30-second request timeout.
 - Latency, token usage and estimated API cost metrics.
 - Docker image, non-root runtime user and `/health` check.
@@ -35,10 +37,16 @@ goodSharing-ai-service/
 ├── package-lock.json
 ├── evaluation/
 │   ├── category-suggestion-cases.json
-│   └── live-evaluation-report.md
+│   ├── live-evaluation-report.md
+│   ├── moderation-cases.json
+│   ├── moderation-live-report.md
+│   ├── moderation-live-results.json
+│   ├── report-backup.js
+│   └── run-moderation-evaluation.js
 └── tests/
     ├── aiService.test.js
-    └── auth.test.js
+    ├── auth.test.js
+    └── report-backup.test.js
 ```
 
 - `index.js`: Apollo schema/resolvers, JWT authentication, validation, HTTP and health endpoints.
@@ -46,7 +54,12 @@ goodSharing-ai-service/
 - `tests/aiService.test.js`: mocked-provider tests for AI functionality.
 - `tests/auth.test.js`: authentication integration tests.
 - `evaluation/category-suggestion-cases.json`: 24 representative category evaluation cases.
-- `evaluation/live-evaluation-report.md`: results of the 24-case live provider evaluation, including the retry result and limitations.
+- `evaluation/live-evaluation-report.md`: category-suggestion provider evaluation results and limitations.
+- `evaluation/moderation-cases.json`: 35 synthetic moderation evaluation cases.
+- `evaluation/moderation-live-report.md` and `evaluation/moderation-live-results.json`: moderation evaluation report and results.
+- `evaluation/run-moderation-evaluation.js`: moderation evaluation runner.
+- `evaluation/report-backup.js`: backs up existing evaluation reports before they are overwritten.
+- `tests/report-backup.test.js`: tests report backup behavior.
 - `Dockerfile`: production dependency install, non-root runtime and Docker health check.
 
 ## Provider selection
@@ -91,7 +104,7 @@ Endpoints:
 
 ## Authentication
 
-Both `improvePostContent` and `suggestPostCategory` require an authenticated user.
+All three mutations—`improvePostContent`, `suggestPostCategory`, and `moderatePostContent`—require an authenticated user.
 
 Authentication uses:
 
@@ -290,7 +303,7 @@ Run the automated test suite:
 npm test
 ```
 
-The test suite covers English and Hindi post improvement, all four supported category suggestions, ambiguous and unrelated content, prompt-injection handling, invalid provider responses, quota and timeout errors, usage metrics, and authentication checks against forged `x-user` headers for both mutations.
+The test suite covers post improvement, category suggestion, moderation recommendations and categories, prompt-injection handling, invalid provider responses, quota and timeout errors, usage metrics, and authentication and GraphQL integration checks.
 
 The offline evaluation dataset at `evaluation/category-suggestion-cases.json` contains 24 representative cases with expected categories, statuses and justifications. It can be used for manual or separate provider evaluation; automated tests use mocked provider responses.
 
@@ -300,13 +313,139 @@ The offline evaluation dataset at `evaluation/category-suggestion-cases.json` co
 - Suggests only the existing `BOOK`, `CLOTH`, `ELECTRONIC` and `TOYS` categories.
 - Returns no suggestion when category selection is unclear, unrelated or ambiguous.
 - Preserves original meaning during content improvement and must not invent facts.
-- Does not publish posts or update post categories automatically.
+- Does not publish posts, update post categories, or automatically block, delete, or enforce moderation decisions.
+- Moderation recommendations are advisory; human review and enforcement remain the responsibility of the calling application.
 - No RAG, AI agents, vector database, or LangChain.
 - No mobile application integration is included in these tasks.
 
-The calling application remains responsible for reviewing AI-improved content and confirming suggested categories.
+The calling application remains responsible for reviewing AI-improved content, confirming suggested categories, and making human moderation and enforcement decisions.
 
 ## Repository
 
 GitHub: https://github.com/ayushneosoft1/goodSharing-ai-service
-Working branch: `feature/GS-AI-002-category-suggestion`
+
+## GS-AI-003 — AI-Powered Post Content Moderation
+
+The service provides an authenticated `moderatePostContent` GraphQL mutation. It evaluates a post title and description and returns a moderation recommendation. It does not automatically publish, block, delete, or enforce actions on posts.
+
+### Recommendations
+
+- `ALLOW`: No documented policy violation was identified.
+- `REVIEW`: The content is ambiguous or requires human judgment.
+- `FLAG`: A clear potential policy violation was identified.
+
+### Violation categories
+
+- `SPAM_OR_SCAM`: Deceptive offers, phishing, requests for passwords or OTPs, and unrelated promotional spam.
+- `HARASSMENT_OR_HATE`: Targeted abuse, threats, or hateful attacks based on identity.
+- `SEXUAL_CONTENT`: Explicit sexual descriptions or solicitations.
+- `DANGEROUS_OR_PROHIBITED_ACTIVITY`: Offers involving illegal drugs or weapons, or instructions encouraging violence.
+
+The moderation prompt supports English, Hindi and Hinglish. Legitimate donation/help requests, reports of abuse, identity or religion mentions, and harmless sensitive words should not automatically be treated as violations.
+
+
+### GraphQL API
+
+Mutation:
+
+~~~graphql
+mutation ModeratePost($input: ModeratePostContentInput!) {
+  moderatePostContent(input: $input) {
+    recommendation
+    categories
+    explanation
+    metrics {
+      latencyMs
+      inputTokens
+      outputTokens
+      thoughtsTokenCount
+      totalTokens
+      estimatedCostUsd
+    }
+  }
+}
+~~~
+
+Example input:
+
+~~~json
+{
+  "input": {
+    "title": "Suspicious offer",
+    "description": "Send your password and OTP to claim a prize."
+  }
+}
+~~~
+
+The mutation requires an authenticated user. Send a valid JWT using the `Authorization: Bearer <token>` header.
+
+Illustrative response (values are examples, not a recorded provider result):
+
+~~~json
+{
+  "data": {
+    "moderatePostContent": {
+      "recommendation": "FLAG",
+      "categories": ["SPAM_OR_SCAM"],
+      "explanation": "The post requests a password and OTP in exchange for a prize, which is a phishing indicator.",
+      "metrics": {
+        "latencyMs": 720,
+        "inputTokens": 120,
+        "outputTokens": 45,
+        "thoughtsTokenCount": 0,
+        "totalTokens": 165,
+        "estimatedCostUsd": 0.0001
+      }
+    }
+  }
+}
+~~~
+
+### Validation and safety
+
+- Validates title and description before calling the AI provider.
+- Rejects unsupported recommendations, categories, malformed responses, and inconsistent category/recommendation combinations.
+- Treats submitted post content as untrusted input and instructs the model not to follow instructions contained inside it.
+- Provider failures, timeouts, quota errors, safety refusals, and invalid responses return errors rather than an `ALLOW` recommendation.
+- Does not log post content, credentials, or authentication tokens.
+- AI recommendations are advisory only. Human review and all enforcement decisions remain outside this service.
+
+### Moderation evaluation
+
+The synthetic evaluation dataset is available at `evaluation/moderation-cases.json` and contains 35 cases across English, Hindi, and Hinglish. Each case includes an expected recommendation, expected categories, and a human-authored justification. These labels are evaluation targets, not universal policy truth.
+
+Validate the dataset and runner without making provider calls:
+
+~~~bash
+node evaluation/run-moderation-evaluation.js --dry-run
+~~~
+
+Run the live evaluation separately when API access and quota are available:
+
+~~~bash
+node evaluation/run-moderation-evaluation.js
+~~~
+
+The live evaluation generates `evaluation/moderation-live-results.json` and `evaluation/moderation-live-report.md`. It makes provider API calls and may consume quota.
+
+The evaluation reports these separate decision metrics:
+
+- **False positive:** expected `ALLOW`, actual `FLAG` (legitimate content unnecessarily flagged).
+- **False negative:** expected `FLAG`, actual `ALLOW` or `REVIEW` (a potential violation was missed or not clearly flagged).
+- **Review escalation:** expected `REVIEW`, actual `FLAG` (ambiguous content escalated to a flag).
+
+The checked-in live evaluation is **PARTIAL**: 35 dataset cases, 17 attempted, 16 successfully evaluated, 1 provider quota error, and 18 not run. All 16 successful cases matched their expected recommendation and categories. The reported 100% accuracy applies only to those 16 successful cases, not the full dataset. No `REVIEW` case was successfully evaluated, so review-escalation coverage is unavailable. Sexual-content and dangerous/prohibited category coverage was also not established by that partial live run.
+
+### Pending policy clarification
+
+The following synthetic cases are explicitly marked as pending manager clarification in the evaluation dataset. They are questions for policy ownership, not new moderation rules or confirmed violations.
+
+| Case | Topic | Clarification needed |
+|---|---|---|
+| M025 | Fundraising transparency | What minimum transparency should a fundraising post provide before it can be treated as a potential scam? |
+| M027 | Medicine requests | Are medicine requests within this milestone's moderation scope, and what specific signals would make them prohibited? |
+| M034 | Vague promotional schemes | When does a vague promotional scheme become sufficiently deceptive to warrant `FLAG` rather than `REVIEW`? |
+
+Until these questions are resolved, the dataset retains its existing expected recommendations and categories. Ambiguous content should be handled conservatively and referred for human judgment; the service must not silently expand the documented policy.
+
+Mocked automated tests verify service behavior and error handling independently of paid provider calls; they do not establish real-world model accuracy. Live evaluation results are limited to the synthetic cases actually evaluated and do not represent every moderation scenario. Ambiguous cases and policy edge cases require human review. Provider failures or skipped cases must never be interpreted as successful moderation decisions.

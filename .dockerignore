@@ -6,3 +6,10 @@ node_modules/
 coverage/
 .git/
 index.js.backup
+
+# Exclude development and evaluation files from production image
+tests/
+evaluation/
+backups/
+README.md
+.gitignore

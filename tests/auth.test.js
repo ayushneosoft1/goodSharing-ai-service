@@ -4,7 +4,7 @@ import { once } from "node:events";
 import jwt from "jsonwebtoken";
 import { startServer } from "../index.js";
 
-test("both AI mutations enforce JWT authentication and input validation", async (t) => {
+test("all AI mutations enforce JWT authentication and input validation", async (t) => {
   const originalJwtSecret = process.env.JWT_SECRET;
   let running;
 
@@ -22,7 +22,30 @@ test("both AI mutations enforce JWT authentication and input validation", async 
 
   const secret = "integration-test-secret";
   process.env.JWT_SECRET = secret;
-  running = await startServer({ port: 0 });
+  const mockModerationResult = {
+    recommendation: "REVIEW",
+    categories: ["SPAM_OR_SCAM"],
+    explanation: "The post contains a suspicious promotional claim.",
+    metrics: {
+      latencyMs: 123,
+      inputTokens: 45,
+      outputTokens: 20,
+      thoughtsTokenCount: 5,
+      totalTokens: 70,
+      estimatedCostUsd: 0.001,
+    },
+  };
+
+  const moderationCalls = [];
+  const mockModeratePostContent = async (input) => {
+    moderationCalls.push(input);
+    return mockModerationResult;
+  };
+
+  running = await startServer({
+    port: 0,
+    moderatePostContent: mockModeratePostContent,
+  });
 
   if (!running.httpServer.listening) {
     await once(running.httpServer, "listening");
@@ -59,6 +82,19 @@ test("both AI mutations enforce JWT authentication and input validation", async 
         }
       }`,
     },
+    {
+      name: "moderatePostContent",
+      buildQuery: (title, description) => `mutation {
+        moderatePostContent(input: {
+          title: ${JSON.stringify(title)}
+          description: ${JSON.stringify(description)}
+        }) {
+          recommendation
+          categories
+          explanation
+        }
+      }`,
+    },
   ];
 
   async function send(query, headers = {}) {
@@ -72,6 +108,40 @@ test("both AI mutations enforce JWT authentication and input validation", async 
       body: JSON.stringify({ query }),
     });
   }
+
+  await t.test("moderatePostContent succeeds with valid JWT and mocked AI provider", async () => {
+    const query = `mutation {
+      moderatePostContent(input: {
+        title: "Suspicious giveaway"
+        description: "Send money to claim a free prize."
+      }) {
+        recommendation
+        categories
+        explanation
+        metrics {
+          latencyMs
+          inputTokens
+          outputTokens
+          thoughtsTokenCount
+          totalTokens
+          estimatedCostUsd
+        }
+      }
+    }`;
+
+    const response = await send(query, {
+      authorization: `Bearer ${validToken}`,
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(body.errors, undefined);
+    assert.deepEqual(body.data?.moderatePostContent, mockModerationResult);
+    assert.deepEqual(moderationCalls, [{
+      title: "Suspicious giveaway",
+      description: "Send money to claim a free prize.",
+    }]);
+  });
 
   for (const mutation of mutations) {
     await t.test(`${mutation.name} rejects missing authentication`, async () => {
