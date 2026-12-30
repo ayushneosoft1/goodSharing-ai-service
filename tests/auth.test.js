@@ -42,9 +42,37 @@ test("all AI mutations enforce JWT authentication and input validation", async (
     return mockModerationResult;
   };
 
+  const mockSemanticSearchResult = {
+    results: [{
+      id: "123",
+      title: "Class 10 mathematics",
+      description: "Mathematics textbook",
+      category: "BOOK",
+      imageUrl: null,
+      location: null,
+      createdAt: null,
+      updatedAt: null,
+      similarity: 0.91,
+    }],
+    metrics: {
+      latencyMs: 42,
+      embeddingLatencyMs: 20,
+      inputTokens: 12,
+    },
+  };
+
+  const semanticSearchCalls = [];
+  const mockSemanticSearchService = {
+    async searchPosts(input) {
+      semanticSearchCalls.push(input);
+      return mockSemanticSearchResult;
+    },
+  };
+
   running = await startServer({
     port: 0,
     moderatePostContent: mockModeratePostContent,
+    semanticSearchService: mockSemanticSearchService,
   });
 
   if (!running.httpServer.listening) {
@@ -141,6 +169,91 @@ test("all AI mutations enforce JWT authentication and input validation", async (
       title: "Suspicious giveaway",
       description: "Send money to claim a free prize.",
     }]);
+  });
+
+  await t.test("searchPosts succeeds with valid JWT and mocked semantic-search service", async () => {
+    const query = `query {
+      searchPosts(query: "maths books for class 10", category: BOOK, limit: 5) {
+        results {
+          id
+          title
+          description
+          category
+          similarity
+        }
+        metrics {
+          latencyMs
+          embeddingLatencyMs
+          inputTokens
+        }
+      }
+    }`;
+
+    const response = await send(query, {
+      authorization: `Bearer ${validToken}`,
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(body.errors, undefined);
+    assert.deepEqual(body.data?.searchPosts, {
+      results: [{
+        id: "123",
+        title: "Class 10 mathematics",
+        description: "Mathematics textbook",
+        category: "BOOK",
+        similarity: 0.91,
+      }],
+      metrics: {
+        latencyMs: 42,
+        embeddingLatencyMs: 20,
+        inputTokens: 12,
+      },
+    });
+
+    assert.deepEqual(semanticSearchCalls, [{
+      query: "maths books for class 10",
+      category: "BOOK",
+      limit: 5,
+      bearerToken: validToken,
+    }]);
+  });
+
+  const semanticSearchQuery = `query {
+    searchPosts(query: "maths books for class 10") {
+      results { id }
+    }
+  }`;
+
+  await t.test("searchPosts rejects missing authentication", async () => {
+    const response = await send(semanticSearchQuery);
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(body.data, null);
+    assert.equal(body.errors?.[0]?.extensions?.code, "UNAUTHENTICATED");
+  });
+
+  await t.test("searchPosts rejects an invalid JWT", async () => {
+    const response = await send(semanticSearchQuery, {
+      authorization: "Bearer invalid-token",
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(body.data, null);
+    assert.equal(body.errors?.[0]?.extensions?.code, "UNAUTHENTICATED");
+  });
+
+  await t.test("searchPosts rejects a forged x-user header", async () => {
+    const response = await send(semanticSearchQuery, {
+      "x-user": JSON.stringify({ id: "forged-user", role: "USER" }),
+    });
+    const body = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(body.data, null);
+    assert.equal(body.errors?.[0]?.extensions?.code, "UNAUTHENTICATED");
   });
 
   for (const mutation of mutations) {

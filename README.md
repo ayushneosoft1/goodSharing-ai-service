@@ -4,8 +4,9 @@
 - GS-AI-001 — AI Service Foundation & AI-Powered Post Writing Assistant
 - GS-AI-002 — AI-Powered Post Category Suggestion
 - GS-AI-003 — AI-Powered Post Content Moderation
+- GS-AI-004 — Intelligent Post Search Using Embeddings
 
-A Node.js microservice providing AI-powered post content improvement, donation category suggestions, and post content moderation for GoodSharing. It exposes an authenticated Apollo GraphQL API and uses Google Gemini through the official JavaScript SDK.
+A Node.js microservice providing AI-powered post content improvement, donation category suggestions, post content moderation, and authenticated semantic search for existing GoodSharing posts. It exposes an authenticated Apollo GraphQL API and uses Google's official JavaScript SDK. Semantic search uses an AI-owned PostgreSQL/pgvector index; the Posts Service remains the source of truth.
 
 ## Features
 
@@ -16,10 +17,13 @@ A Node.js microservice providing AI-powered post content improvement, donation c
 - AI-powered post content moderation with `ALLOW`, `REVIEW` and `FLAG` recommendations.
 - Structured JSON output with backend response validation.
 - Prompt constraints to preserve meaning and avoid adding unsupported facts.
-- Verified JWT authentication for all three AI mutations.
+- Verified JWT authentication for all AI mutations and the semantic-search query.
+- Multilingual semantic search using `gemini-embedding-001` with 768-dimensional embeddings and exact cosine similarity.
+- Operator-run paginated synchronization and authoritative candidate verification through the Posts Service internal API.
+- Synthetic semantic-search evaluation compared against a keyword-overlap baseline.
 - Input validation, safe provider errors and a 30-second request timeout.
 - Latency, token usage and estimated API cost metrics.
-- Docker image, non-root runtime user and `/health` check.
+- Dockerfile configuration for a non-root runtime user and `/health` health check (Docker build and container runtime verification pending).
 - Automated tests with Node.js built-in test runner.
 
 ## Architecture and files
@@ -35,6 +39,12 @@ goodSharing-ai-service/
 ├── index.js
 ├── package.json
 ├── package-lock.json
+├── db/
+│   ├── migrate.js
+│   ├── pool.js
+│   └── migrations/
+│       └── 001_create_post_embeddings.sql
+├── docs/
 ├── evaluation/
 │   ├── category-suggestion-cases.json
 │   ├── live-evaluation-report.md
@@ -42,17 +52,43 @@ goodSharing-ai-service/
 │   ├── moderation-live-report.md
 │   ├── moderation-live-results.json
 │   ├── report-backup.js
-│   └── run-moderation-evaluation.js
+│   ├── run-moderation-evaluation.js
+│   ├── run-semantic-search-evaluation.js
+│   ├── semantic-search-cases.json
+│   └── semantic-search-report.md
+├── scripts/
+│   └── sync-posts.js
+├── services/
+│   ├── embeddingRepository.js
+│   ├── embeddingService.js
+│   ├── postSyncService.js
+│   ├── postsInternalClient.js
+│   └── semanticSearchService.js
 └── tests/
     ├── aiService.test.js
     ├── auth.test.js
-    └── report-backup.test.js
+    ├── database.test.js
+    ├── embeddingRepository.test.js
+    ├── embeddingService.test.js
+    ├── pgvector.integration.test.js
+    ├── postSyncService.test.js
+    ├── postsInternalClient.test.js
+    ├── report-backup.test.js
+    ├── semanticSearchService.test.js
+    └── startupCleanup.test.js
 ```
 
 - `index.js`: Apollo schema/resolvers, JWT authentication, validation, HTTP and health endpoints.
 - `aiService.js`: Gemini SDK calls, prompts, structured-output validation, timeout/error handling and usage/cost metrics.
-- `tests/aiService.test.js`: mocked-provider tests for AI functionality.
-- `tests/auth.test.js`: authentication integration tests.
+- `db/`: PostgreSQL connection pools, migration runner and pgvector embedding-table migration.
+- `services/embeddingService.js`: official Gemini embedding SDK integration, input limits and embedding validation.
+- `services/embeddingRepository.js`: pgvector persistence and exact cosine-similarity candidate retrieval.
+- `services/semanticSearchService.js`: bounded semantic search, threshold filtering and authoritative candidate verification.
+- `services/postsInternalClient.js`: authenticated Posts Service internal API client.
+- `services/postSyncService.js` and `scripts/sync-posts.js`: operator-run, paginated post-embedding synchronization.
+- `evaluation/semantic-search-cases.json`, `evaluation/run-semantic-search-evaluation.js` and `evaluation/semantic-search-report.md`: synthetic semantic-search dataset, evaluation runner and results/limitations.
+- `tests/`: unit and service tests for AI features, authentication, database setup, embeddings, synchronization and semantic search; `pgvector.integration.test.js` covers database integration.
+- `docs/`: GS-AI-004 design documentation.
 - `evaluation/category-suggestion-cases.json`: 24 representative category evaluation cases.
 - `evaluation/live-evaluation-report.md`: category-suggestion provider evaluation results and limitations.
 - `evaluation/moderation-cases.json`: 35 synthetic moderation evaluation cases.
@@ -102,9 +138,153 @@ Endpoints:
 
 
 
+## GS-AI-004 Semantic Search Setup
+
+Semantic search uses a separate AI-owned PostgreSQL database with pgvector. The Posts Service remains the source of truth.
+
+Configure these variables in `.env`:
+
+```env
+# Restricted runtime role: SELECT, INSERT and UPDATE on post_embeddings only.
+DATABASE_URL=postgresql://gs_ai_search_runtime:your_password@localhost:55433/goodsharing_ai_search
+
+# Dedicated migration role; required only for database migrations.
+MIGRATION_DATABASE_URL=postgresql://gs_ai_search_migrator:your_password@localhost:55433/goodsharing_ai_search
+
+POSTS_INTERNAL_API_URL=http://localhost:4005
+AI_SEARCH_INTERNAL_TOKEN=your_internal_service_token
+GEMINI_EMBEDDING_MODEL=gemini-embedding-001
+```
+
+Keep `GEMINI_API_KEY` and `JWT_SECRET` configured. Never commit real credentials. The PostgreSQL server must have the pgvector extension available. The migration runs `CREATE EXTENSION IF NOT EXISTS vector`; the migration role must be permitted to create the extension, or a database administrator must provision it beforehand. The AI Service requires its database and Posts internal API configuration when initializing semantic search.
+
+Provision separate PostgreSQL login roles before starting the service: `gs_ai_search_runtime` for the application and synchronization command, and `gs_ai_search_migrator` for schema migrations. The runtime role should have only `SELECT`, `INSERT` and `UPDATE` on `post_embeddings`; it must not own the database, schema, tables or extension. The migration role needs permission to create and manage the `schema_migrations` tracking table and apply the SQL migration. It also needs the required permission for `CREATE EXTENSION`, unless an administrator provisions pgvector beforehand. Keep the existing bootstrap/admin role separate from both application connections. Configure and verify these privileges with your database administrator; this README does not prescribe unverified `GRANT` statements.
+
+Set both connection strings in `.env`. Apply migrations using `node db/migrate.js`; this command requires `MIGRATION_DATABASE_URL` and does not fall back to `DATABASE_URL`. Start the service and run `npm run sync:posts` with the restricted runtime `DATABASE_URL`. Never commit real credentials.
+
+Run the PostgreSQL/pgvector integration test against the separately provisioned test database using `npm run test:integration`.
+
+Run synchronization using `npm run sync:posts`.
+
+Synchronization reads bounded pages from the authenticated Posts Service API. It indexes new posts, re-embeds changed content, updates category-only changes without embedding again, and deactivates posts confirmed deleted by the authoritative API.
+
+The command is safe to rerun. Unchanged posts are skipped. Partial failures return a non-zero exit status. Resolve the issue and rerun. A failed page is never treated as evidence of deletion.
+
+Synchronization is operator-run and is not part of post creation or normal search requests.
+
+#### Embedding constraints and provider behavior
+
+The embedding integration uses the official Google GenAI JavaScript SDK and `gemini-embedding-001`, requesting 768-dimensional vectors for document and query embeddings. Document and query requests use the `RETRIEVAL_DOCUMENT` and `RETRIEVAL_QUERY` task types respectively.
+
+Input is limited to 2,048 tokens. Automatic truncation is disabled, and responses indicating truncation are rejected rather than silently indexing incomplete content. Token-count and embedding provider requests each have a 30-second timeout. The SDK retry attempt count is configured as 1; provider and timeout failures are surfaced rather than treated as successful embeddings.
+
+For each semantic search request, the AI Service generates a query embedding and retrieves a bounded candidate set from the full active, compatible embedding index using exact cosine similarity. The optional category filter is applied in the AI-owned database. Candidate posts are then verified through the authoritative Posts Service API using the requester's JWT. Search candidate retrieval is independent of the latest-posts endpoint and does not restrict results to the latest 50 posts. Synchronization remains a separate paginated workflow; missing posts from a page are never treated as evidence of deletion.
+
+### Semantic Search GraphQL Example
+
+Send an authenticated GraphQL query to `http://localhost:4004/graphql`.
+
+```graphql
+query SearchPosts($query: String!, $category: PostCategory, $limit: Int) {
+  searchPosts(query: $query, category: $category, limit: $limit) {
+    results { id title description category imageUrl location createdAt updatedAt similarity }
+    metrics { latencyMs embeddingLatencyMs inputTokens }
+  }
+}
+```
+
+Example variables:
+
+```json
+{
+  "query": "Books for class 10 mathematics",
+  "category": "BOOK",
+  "limit": 5
+}
+```
+
+Category is optional. Supported values: `BOOK`, `CLOTH`, `ELECTRONIC`, `TOYS`. Limit: 1–20 (default 10). Search text is required and limited to 500 characters.
+
+#### Illustrative response (not actual stored data)
+
+```json
+{
+  "data": {
+    "searchPosts": {
+      "results": [{
+        "id": "12345",
+        "title": "Class 10 Mathematics Textbook",
+        "description": "Mathematics textbook for secondary school students.",
+        "category": "BOOK",
+        "imageUrl": null,
+        "location": "Example location",
+        "createdAt": "2026-01-01T10:00:00.000Z",
+        "updatedAt": "2026-01-01T10:00:00.000Z",
+        "similarity": 0.82
+      }],
+      "metrics": { "latencyMs": 180, "embeddingLatencyMs": 120, "inputTokens": 8 }
+    }
+  }
+}
+```
+
+`similarity` is a cosine-similarity ranking score. A higher value indicates a closer vector match; it is not a confidence percentage or a guarantee of relevance.
+
+The response metrics are:
+- `latencyMs`: total semantic-search request latency.
+- `embeddingLatencyMs`: time spent generating the query embedding; `null` when no query embedding was generated or the value is unavailable.
+- `inputTokens`: token count reported for the query-embedding request; `null` when no query embedding was generated or token usage is unavailable.
+
+### Semantic-search evaluation and known limitation
+
+The live synthetic evaluation used 32 posts across four categories and 25 queries, with a top-five cutoff. It compared semantic retrieval against a simple Unicode token-overlap keyword baseline.
+
+| Metric | Semantic search | Keyword baseline |
+|---|---:|---:|
+| Macro Precision@5 | 0.2857 | 0.1905 |
+| Macro Recall@5 | 1.0000 | 0.6190 |
+| Relevant results | 30 | 20 |
+| Irrelevant results | 95 | 57 |
+| Missed relevant posts | 0 | 10 |
+| Correct no-match queries | 0/4 | 1/4 |
+
+**Important release-readiness limitation:** the implementation applies a configurable minimum cosine-similarity threshold, defaulting to 0.60. This threshold is provisional, not independently validated, and does not fully satisfy the no-match requirement. The original live evaluation predates the threshold and returned results for all four no-match queries. An offline exploratory sweep over saved top-five candidates found that 0.60 suppressed three of four no-match queries, while one false positive remained. The original evaluation reported 95 irrelevant results before threshold filtering.
+
+Do not describe these results as production accuracy or claim that semantic search is production-ready. The 0.60 threshold requires independent validation on separate relevance examples. The exploratory sweep used saved candidates from the same synthetic evaluation and must not be presented as independent validation.
+
+#### Running the semantic-search evaluation
+
+**Database safety:** Live evaluation is opt-in and must use a separately provisioned, disposable evaluation database containing no production or real-user data. Never point it at the service database or a production database. Configure `GS_AI_004_EVALUATION_DATABASE_URL` and `GEMINI_API_KEY`. The database name must identify an evaluation database and must not match the service `DATABASE_URL` database.
+
+Run the live evaluation explicitly:
+
+```bash
+GS_AI_004_EVALUATION_DATABASE_URL=postgresql://user:password@localhost:5432/goodsharing_ai_search_evaluation GEMINI_API_KEY=your_gemini_api_key node evaluation/run-semantic-search-evaluation.js --live
+```
+
+The live runner makes embedding-provider calls and upserts synthetic evaluation posts. It does not run migrations, create tables, truncate tables or delete records. It can modify evaluation records through upserts, so verify the database host and name before running it; use only the disposable evaluation database.
+
+To analyze an existing saved evaluation JSON report without database or provider calls:
+
+```bash
+node evaluation/run-semantic-search-evaluation.js --analyze /path/to/saved-report.json
+```
+
+Offline analysis sweeps thresholds over the saved per-query top-five candidates only. It does not retrieve new candidates and is not independent relevance validation.
+
+The evaluation corpus is small and synthetic. Its Posts verifier is in-memory, so it does not validate real Posts Service authentication, requester-specific visibility, deletion behavior or production-corpus accuracy. Similarity scores are ranking signals, not confidence probabilities. See `evaluation/semantic-search-report.md` and `evaluation/semantic-search-cases.json` for the evaluation artifacts.
+
+#### cURL example
+
+```bash
+curl -X POST http://localhost:4004/graphql \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  --data '{"query":"query SearchPosts($query: String!, $category: PostCategory, $limit: Int) { searchPosts(query: $query, category: $category, limit: $limit) { results { id title description category similarity } metrics { latencyMs embeddingLatencyMs inputTokens } } }","variables":{"query":"Books for class 10 mathematics","category":"BOOK","limit":5}}'
+```
 ## Authentication
 
-All three mutations—`improvePostContent`, `suggestPostCategory`, and `moderatePostContent`—require an authenticated user.
+All AI mutations—`improvePostContent`, `suggestPostCategory`, and `moderatePostContent`—and the `searchPosts` query require an authenticated user.
 
 Authentication uses:
 
@@ -293,7 +473,7 @@ Run the container:
 docker run -d --name goodsharing-ai-service -p 4004:4004 --env-file .env goodsharing-ai-service:1.0.0
 ```
 
-The image runs as a non-root user and includes a Docker health check against `/health`.
+The Dockerfile configures the container to run as the non-root `node` user and defines a health check against `/health`. Docker image build and container runtime behavior have not yet been verified; do not treat these settings as deployment verification.
 
 ## Tests
 
@@ -303,7 +483,7 @@ Run the automated test suite:
 npm test
 ```
 
-The test suite covers post improvement, category suggestion, moderation recommendations and categories, prompt-injection handling, invalid provider responses, quota and timeout errors, usage metrics, and authentication and GraphQL integration checks.
+The test suite covers post improvement, category suggestion, moderation recommendations and categories, prompt-injection handling, invalid provider responses, quota and timeout errors, usage metrics, authentication, semantic embedding validation, synchronization behavior, candidate verification and semantic-search behavior. Run `npm run test:integration` separately with the configured disposable PostgreSQL/pgvector test database.
 
 The offline evaluation dataset at `evaluation/category-suggestion-cases.json` contains 24 representative cases with expected categories, statuses and justifications. It can be used for manual or separate provider evaluation; automated tests use mocked provider responses.
 
@@ -315,7 +495,7 @@ The offline evaluation dataset at `evaluation/category-suggestion-cases.json` co
 - Preserves original meaning during content improvement and must not invent facts.
 - Does not publish posts, update post categories, or automatically block, delete, or enforce moderation decisions.
 - Moderation recommendations are advisory; human review and enforcement remain the responsibility of the calling application.
-- No RAG, AI agents, vector database, or LangChain.
+- No RAG, chatbot, AI agents, image embeddings, personalization, geographical ranking, hybrid search, Kafka or new background-job infrastructure. PostgreSQL/pgvector is used for exact vector search; no approximate vector index is used.
 - No mobile application integration is included in these tasks.
 
 The calling application remains responsible for reviewing AI-improved content, confirming suggested categories, and making human moderation and enforcement decisions.
