@@ -455,6 +455,180 @@
         "90000004"
       ],
       "justification": "English query should retrieve the Hindi-language grammar workbook."
+    },
+    {
+      "id": "q26",
+      "query": "Science textbook for secondary school exam preparation",
+      "type": "english",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000002"
+      ],
+      "justification": "Matches the Class 10 science guide."
+    },
+    {
+      "id": "q27",
+      "query": "बच्चों के लिए रोचक कहानियों की किताब चाहिए",
+      "type": "hindi",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000006"
+      ],
+      "justification": "Matches the illustrated children's story collection."
+    },
+    {
+      "id": "q28",
+      "query": "गर्मियों में पहनने के लिए हल्के सूती कपड़े चाहिए",
+      "type": "hindi",
+      "category": "CLOTH",
+      "expectedRelevantPostIds": [
+        "90000011",
+        "90000015"
+      ],
+      "justification": "Matches cotton summer clothing."
+    },
+    {
+      "id": "q29",
+      "query": "ऑनलाइन क्लास करने के लिए लैपटॉप चाहिए",
+      "type": "hindi",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000017"
+      ],
+      "justification": "Matches the laptop for online classes."
+    },
+    {
+      "id": "q30",
+      "query": "A device that helps students solve mathematical calculations",
+      "type": "paraphrase",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000022"
+      ],
+      "justification": "Matches the scientific calculator."
+    },
+    {
+      "id": "q31",
+      "query": "I need a smartphone for browsing and communication",
+      "type": "english",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000019"
+      ],
+      "justification": "Matches the Android smartphone."
+    },
+    {
+      "id": "q32",
+      "query": "बच्चों के लिए क्रिकेट बैट और बॉल का सेट चाहिए",
+      "type": "hindi",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [
+        "90000030"
+      ],
+      "justification": "Matches the children's cricket bat set."
+    },
+    {
+      "id": "q33",
+      "query": "छोटे बच्चों के लिए संगीत और आवाज़ वाला खिलौना",
+      "type": "cross_language",
+      "language": "hindi",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [
+        "90000032"
+      ],
+      "justification": "Hindi query matches the English musical learning toy."
+    },
+    {
+      "id": "q34",
+      "query": "Looking for an Italian pasta recipe cookbook",
+      "type": "no_match",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [],
+      "justification": "No Italian pasta cookbook exists in the corpus."
+    },
+    {
+      "id": "q35",
+      "query": "I need waterproof hiking boots for mountain trekking",
+      "type": "no_match",
+      "category": "CLOTH",
+      "expectedRelevantPostIds": [],
+      "justification": "No hiking footwear exists in the corpus."
+    },
+    {
+      "id": "q36",
+      "query": "Textbook for learning history, geography and civics in class 8",
+      "type": "english",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000007"
+      ],
+      "justification": "Fresh English paraphrase for the Class 8 social studies textbook."
+    },
+    {
+      "id": "q37",
+      "query": "रात में पढ़ाई करने के लिए एलईडी टेबल लैंप चाहिए",
+      "type": "hindi",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000023"
+      ],
+      "justification": "Fresh Hindi request for an LED study lamp."
+    },
+    {
+      "id": "q38",
+      "query": "A mobile phone for apps and internet browsing",
+      "type": "english",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000019"
+      ],
+      "justification": "Fresh English paraphrase for an Android smartphone."
+    },
+    {
+      "id": "q39",
+      "query": "बच्चों के हाथों को ठंड से बचाने वाले ऊनी दस्ताने",
+      "type": "hindi",
+      "category": "CLOTH",
+      "expectedRelevantPostIds": [
+        "90000016"
+      ],
+      "justification": "Fresh Hindi request for children's winter gloves."
+    },
+    {
+      "id": "q40",
+      "query": "A keyboard and mouse for my desktop PC",
+      "type": "english",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000024"
+      ],
+      "justification": "Fresh English request for desktop keyboard and mouse accessories."
+    },
+    {
+      "id": "q41",
+      "query": "बच्चों के लिए लकड़ी की आकृतियों और नंबरों वाली पहेली",
+      "type": "hindi",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [
+        "90000027"
+      ],
+      "justification": "Fresh Hindi request for a wooden educational shape and number puzzle."
+    },
+    {
+      "id": "q42",
+      "query": "Looking for a bicycle helmet for road cycling",
+      "type": "no_match",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [],
+      "justification": "No bicycle helmet listing exists in the synthetic corpus."
+    },
+    {
+      "id": "q43",
+      "query": "Need a microwave oven for heating food",
+      "type": "no_match",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [],
+      "justification": "No microwave oven listing exists in the synthetic corpus."
     }
   ]
 }

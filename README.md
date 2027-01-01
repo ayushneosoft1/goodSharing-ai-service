@@ -162,6 +162,45 @@ Provision separate PostgreSQL login roles before starting the service: `gs_ai_se
 
 Set both connection strings in `.env`. Apply migrations using `node db/migrate.js`; this command requires `MIGRATION_DATABASE_URL` and does not fall back to `DATABASE_URL`. Start the service and run `npm run sync:posts` with the restricted runtime `DATABASE_URL`. Never commit real credentials.
 
+#### Reproducible disposable integration-test database
+
+The following commands create an isolated PostgreSQL 17 instance with pgvector. This container has no persistent volume and must contain only disposable test data. Do not use production credentials or real-user data. The example uses host port 55434; if that port is already occupied, choose another unused localhost port (for example, 55435) and update both the Docker `-p` mapping and the `GS_AI_004_TEST_DATABASE_URL` below to use that same port.
+
+```bash
+docker run -d \
+  --name gs-ai-004-integration-test \
+  -e POSTGRES_USER=gs_ai_test \
+  -e POSTGRES_PASSWORD=local_test_only \
+  -e POSTGRES_DB=goodsharing_ai_search_test \
+  -p 127.0.0.1:55434:5432 \
+  pgvector/pgvector:pg17
+
+until docker exec gs-ai-004-integration-test \
+  pg_isready -U gs_ai_test -d goodsharing_ai_search_test; do
+  sleep 1
+done
+```
+
+Add this connection string to the local `.env` file:
+
+```env
+GS_AI_004_TEST_DATABASE_URL=postgresql://gs_ai_test:local_test_only@127.0.0.1:55434/goodsharing_ai_search_test
+```
+
+Run the integration test:
+
+```bash
+npm run test:integration
+```
+
+The test applies migrations, verifies vector persistence, 768 dimensions, cosine-similarity ordering, category filtering and inactive-record filtering. Test records are inserted inside a transaction and rolled back.
+
+After the test, remove only this disposable container:
+
+```bash
+docker rm -f gs-ai-004-integration-test
+```
+
 Run the PostgreSQL/pgvector integration test against the separately provisioned test database using `npm run test:integration`.
 
 Run synchronization using `npm run sync:posts`.
@@ -248,9 +287,11 @@ The live synthetic evaluation used 32 posts across four categories and 25 querie
 | Missed relevant posts | 0 | 10 |
 | Correct no-match queries | 0/4 | 1/4 |
 
-**Important release-readiness limitation:** the implementation applies a configurable minimum cosine-similarity threshold, defaulting to 0.60. This threshold is provisional, not independently validated, and does not fully satisfy the no-match requirement. The original live evaluation predates the threshold and returned results for all four no-match queries. An offline exploratory sweep over saved top-five candidates found that 0.60 suppressed three of four no-match queries, while one false positive remained. The original evaluation reported 95 irrelevant results before threshold filtering.
+**Important release-readiness limitation:** the current configurable minimum cosine-similarity threshold has a provisional default of 0.63. It is not independently validated and must not be treated as a confidence score or proof of production relevance. The original live evaluation above predates threshold filtering and records its historical results at the earlier 0.60 setting.
 
-Do not describe these results as production accuracy or claim that semantic search is production-ready. The 0.60 threshold requires independent validation on separate relevance examples. The exploratory sweep used saved candidates from the same synthetic evaluation and must not be presented as independent validation.
+A focused Point 2 check on the separate synthetic evaluation database tested: (1) “Class 10 maths textbook”, which retained the expected textbook; (2) “बारिश में पहनने के जूते”, which returned a raincoat at 0.60 but no result at 0.65; and (3) an absent Italian pasta cookbook, which returned no result at both thresholds. An offline 0.63 threshold sweep over the saved top-five candidates from the 35-query evaluation produced 6/6 correct no-match queries and macro Recall@5 of 0.9483, while missing two relevant posts. This sweep reuses the same saved candidate set; it is not a fresh full-corpus run or independent validation. The focused check used a synthetic in-memory Posts verifier, not real Posts Service authorization or visibility checks.
+
+Do not describe these results as production accuracy or claim that semantic search is production-ready. The 0.63 threshold is a provisional trade-off that needs independent validation on a separate held-out relevance set. The original live evaluation metrics above remain historical evidence and must not be rewritten as if they were measured at 0.63.
 
 #### Running the semantic-search evaluation
 

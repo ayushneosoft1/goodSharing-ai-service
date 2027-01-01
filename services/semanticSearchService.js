@@ -17,7 +17,7 @@ import {
 const DEFAULT_EMBEDDING_VERSION = "v1";
 const MAX_QUERY_LENGTH = 500;
 const MAX_CANDIDATES = MAX_SEARCH_LIMIT;
-const DEFAULT_MINIMUM_SIMILARITY = 0.60;
+export const DEFAULT_MINIMUM_SIMILARITY = 0.63;
 
 export class SemanticSearchError extends Error {
   constructor(message, code) {
