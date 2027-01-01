@@ -214,7 +214,7 @@ test("returns an empty result when there are no candidates", async () => {
 
 test("returns an empty result without verifying candidates below minimum similarity", async () => {
   const { service, calls } = createDependencies({
-    candidates: [createCandidate({ similarity: 0.59 })],
+    candidates: [createCandidate({ similarity: 0.62 })],
   });
 
   const response = await service.searchPosts(searchInput());
@@ -226,13 +226,13 @@ test("returns an empty result without verifying candidates below minimum similar
 
 test("accepts a candidate exactly at the minimum similarity threshold", async () => {
   const { service, calls } = createDependencies({
-    candidates: [createCandidate({ similarity: 0.60 })],
+    candidates: [createCandidate({ similarity: 0.63 })],
   });
 
   const response = await service.searchPosts(searchInput());
 
   assert.equal(response.results.length, 1);
-  assert.equal(response.results[0].similarity, 0.60);
+  assert.equal(response.results[0].similarity, 0.63);
   assert.deepEqual(calls.verification[0].postIds, ["123"]);
 });
 

@@ -5,12 +5,16 @@ import { readFile } from "node:fs/promises";
 
 import { createDatabasePool } from "../db/pool.js";
 import {
+  EMBEDDING_DIMENSIONS,
   EMBEDDING_MODEL,
   EMBEDDING_TASK_TYPES,
   generateEmbedding,
 } from "../services/embeddingService.js";
 import { upsertPostEmbedding } from "../services/embeddingRepository.js";
-import { createSemanticSearchService } from "../services/semanticSearchService.js";
+import {
+  createSemanticSearchService,
+  DEFAULT_MINIMUM_SIMILARITY,
+} from "../services/semanticSearchService.js";
 
 const VERSION = "v1";
 const LIMIT = 5;
@@ -407,8 +411,10 @@ async function main() {
       configuration: {
         model: EMBEDDING_MODEL,
         embeddingVersion: VERSION,
+        dimensions: EMBEDDING_DIMENSIONS,
         topK: LIMIT,
         similarity: "1 - cosine distance",
+        minimumSimilarity: DEFAULT_MINIMUM_SIMILARITY,
       },
       usage: { documentTokens, queryTokens },
       semanticSearch: summaryFor("semantic"),
@@ -422,7 +428,7 @@ async function main() {
         recallAt5:
           "Relevant returned posts divided by expected relevant post count.",
         noMatch:
-          "Correct only when no results are returned. Semantic search applies a configurable minimum similarity threshold (default 0.60); false positives remaining after thresholding are reported.",
+          "Correct only when no results are returned. Semantic search applies a configurable minimum similarity threshold (current service default 0.63); false positives remaining after thresholding are reported.",
         verification:
           "Uses an in-memory synthetic Posts verifier, not the real Posts Service or requester visibility checks.",
         limitations:

@@ -1,0 +1,2406 @@
+Starting GS-AI-004 live evaluation.
+Synthetic posts: 32
+Queries: 43
+Embedding model: gemini-embedding-001
+Only synthetic-post upserts will be performed.
+No migrations, table creation, truncation or deletion.
+{
+  "dataset": {
+    "version": "1.0",
+    "postCount": 32,
+    "queryCount": 43,
+    "queryTypes": {
+      "english": 11,
+      "hindi": 8,
+      "cross_language": 9,
+      "paraphrase": 7,
+      "no_match": 8
+    }
+  },
+  "configuration": {
+    "model": "gemini-embedding-001",
+    "embeddingVersion": "v1",
+    "topK": 5,
+    "similarity": "1 - cosine distance"
+  },
+  "usage": {
+    "documentTokens": 0,
+    "queryTokens": 0
+  },
+  "semanticSearch": {
+    "macroPrecisionAt5": 0.2457,
+    "macroRecallAt5": 0.9571,
+    "relevantResults": 43,
+    "irrelevantResults": 17,
+    "missedRelevantPosts": 2,
+    "noMatchCorrect": 8,
+    "noMatchTotal": 8
+  },
+  "thresholdSweep": [
+    {
+      "threshold": 0.3,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.2457,
+      "macroRecallAt5": 0.9571,
+      "relevantResults": 43,
+      "irrelevantResults": 17,
+      "missedRelevantPosts": 2,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.35,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.2457,
+      "macroRecallAt5": 0.9571,
+      "relevantResults": 43,
+      "irrelevantResults": 17,
+      "missedRelevantPosts": 2,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.4,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.2457,
+      "macroRecallAt5": 0.9571,
+      "relevantResults": 43,
+      "irrelevantResults": 17,
+      "missedRelevantPosts": 2,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.45,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.2457,
+      "macroRecallAt5": 0.9571,
+      "relevantResults": 43,
+      "irrelevantResults": 17,
+      "missedRelevantPosts": 2,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.5,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.2457,
+      "macroRecallAt5": 0.9571,
+      "relevantResults": 43,
+      "irrelevantResults": 17,
+      "missedRelevantPosts": 2,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.55,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.2457,
+      "macroRecallAt5": 0.9571,
+      "relevantResults": 43,
+      "irrelevantResults": 17,
+      "missedRelevantPosts": 2,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.6,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.2457,
+      "macroRecallAt5": 0.9571,
+      "relevantResults": 43,
+      "irrelevantResults": 17,
+      "missedRelevantPosts": 2,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.65,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.2343,
+      "macroRecallAt5": 0.9357,
+      "relevantResults": 41,
+      "irrelevantResults": 10,
+      "missedRelevantPosts": 4,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.7,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.1314,
+      "macroRecallAt5": 0.5714,
+      "relevantResults": 23,
+      "irrelevantResults": 1,
+      "missedRelevantPosts": 22,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.75,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0.04,
+      "macroRecallAt5": 0.1857,
+      "relevantResults": 7,
+      "irrelevantResults": 0,
+      "missedRelevantPosts": 38,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.8,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0,
+      "macroRecallAt5": 0,
+      "relevantResults": 0,
+      "irrelevantResults": 0,
+      "missedRelevantPosts": 45,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.85,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0,
+      "macroRecallAt5": 0,
+      "relevantResults": 0,
+      "irrelevantResults": 0,
+      "missedRelevantPosts": 45,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    },
+    {
+      "threshold": 0.9,
+      "candidateScope": "existing top-five semantic candidates only",
+      "macroPrecisionAt5": 0,
+      "macroRecallAt5": 0,
+      "relevantResults": 0,
+      "irrelevantResults": 0,
+      "missedRelevantPosts": 45,
+      "noMatchCorrect": 8,
+      "noMatchTotal": 8,
+      "noMatchQueriesWithFalsePositives": 0
+    }
+  ],
+  "keywordBaseline": {
+    "macroPrecisionAt5": 0.1486,
+    "macroRecallAt5": 0.5429,
+    "relevantResults": 26,
+    "irrelevantResults": 99,
+    "missedRelevantPosts": 19,
+    "noMatchCorrect": 1,
+    "noMatchTotal": 8
+  },
+  "methodology": {
+    "keyword": "Unicode letter/number token overlap, lowercase, no stemming, synonym expansion, stop-word removal or translation; zero-overlap results excluded.",
+    "precisionAt5": "Relevant returned posts divided by 5, even if fewer than five results are returned.",
+    "recallAt5": "Relevant returned posts divided by expected relevant post count.",
+    "noMatch": "Correct only when no results are returned. Semantic search applies a configurable minimum similarity threshold (current service default 0.63); false positives remaining after thresholding are reported.",
+    "verification": "Uses an in-memory synthetic Posts verifier, not the real Posts Service or requester visibility checks.",
+    "limitations": "Synthetic corpus only. This evaluation does not establish production-wide accuracy or a statistically reliable threshold. No threshold is tuned by this runner."
+  },
+  "perQuery": [
+    {
+      "queryId": "q01",
+      "type": "english",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000001"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000001",
+            "similarity": 0.7375295371226833
+          }
+        ],
+        "relevantIds": [
+          "90000001"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000001"
+          },
+          {
+            "id": "90000002"
+          },
+          {
+            "id": "90000007"
+          },
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000005"
+          }
+        ],
+        "relevantIds": [
+          "90000001"
+        ],
+        "irrelevantIds": [
+          "90000002",
+          "90000007",
+          "90000003",
+          "90000005"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 808,
+      "embeddingLatencyMs": 649
+    },
+    {
+      "queryId": "q02",
+      "type": "english",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000003"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000003",
+            "similarity": 0.668464053435265
+          }
+        ],
+        "relevantIds": [
+          "90000003"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000008"
+          },
+          {
+            "id": "90000005"
+          },
+          {
+            "id": "90000006"
+          }
+        ],
+        "relevantIds": [
+          "90000003"
+        ],
+        "irrelevantIds": [
+          "90000008",
+          "90000005",
+          "90000006"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 704,
+      "embeddingLatencyMs": 576
+    },
+    {
+      "queryId": "q03",
+      "type": "cross_language",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000001"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000001",
+            "similarity": 0.7211101480382437
+          }
+        ],
+        "relevantIds": [
+          "90000001"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000004"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000004"
+        ],
+        "missedIds": [
+          "90000001"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 614,
+      "embeddingLatencyMs": 486
+    },
+    {
+      "queryId": "q04",
+      "type": "hindi",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000004"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000004",
+            "similarity": 0.7385838108616267
+          },
+          {
+            "id": "90000003",
+            "similarity": 0.6437154029026497
+          }
+        ],
+        "relevantIds": [
+          "90000004"
+        ],
+        "irrelevantIds": [
+          "90000003"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000004"
+          }
+        ],
+        "relevantIds": [
+          "90000004"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 546,
+      "embeddingLatencyMs": 413
+    },
+    {
+      "queryId": "q05",
+      "type": "paraphrase",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000001"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000001",
+            "similarity": 0.7014242403980075
+          }
+        ],
+        "relevantIds": [
+          "90000001"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000001"
+          },
+          {
+            "id": "90000005"
+          },
+          {
+            "id": "90000002"
+          },
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000008"
+          }
+        ],
+        "relevantIds": [
+          "90000001"
+        ],
+        "irrelevantIds": [
+          "90000005",
+          "90000002",
+          "90000003",
+          "90000008"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 785,
+      "embeddingLatencyMs": 651
+    },
+    {
+      "queryId": "q06",
+      "type": "paraphrase",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000008"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000008",
+            "similarity": 0.6915368488014574
+          }
+        ],
+        "relevantIds": [
+          "90000008"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000008"
+          },
+          {
+            "id": "90000002"
+          },
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000006"
+          }
+        ],
+        "relevantIds": [
+          "90000008"
+        ],
+        "irrelevantIds": [
+          "90000002",
+          "90000003",
+          "90000006"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 815,
+      "embeddingLatencyMs": 674
+    },
+    {
+      "queryId": "q07",
+      "type": "cross_language",
+      "category": "CLOTH",
+      "expectedIds": [
+        "90000009",
+        "90000010"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000009",
+            "similarity": 0.7529306241047095
+          },
+          {
+            "id": "90000010",
+            "similarity": 0.6924161339030926
+          },
+          {
+            "id": "90000016",
+            "similarity": 0.6804443243098637
+          }
+        ],
+        "relevantIds": [
+          "90000009",
+          "90000010"
+        ],
+        "irrelevantIds": [
+          "90000016"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000009",
+          "90000010"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 724,
+      "embeddingLatencyMs": 582
+    },
+    {
+      "queryId": "q08",
+      "type": "english",
+      "category": "CLOTH",
+      "expectedIds": [
+        "90000009",
+        "90000010",
+        "90000014",
+        "90000016"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000009",
+            "similarity": 0.6964554572925735
+          },
+          {
+            "id": "90000010",
+            "similarity": 0.6766830241863998
+          },
+          {
+            "id": "90000016",
+            "similarity": 0.6631833007989486
+          },
+          {
+            "id": "90000014",
+            "similarity": 0.6302463133326711
+          }
+        ],
+        "relevantIds": [
+          "90000009",
+          "90000010",
+          "90000016",
+          "90000014"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.8,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000016"
+          },
+          {
+            "id": "90000010"
+          },
+          {
+            "id": "90000009"
+          },
+          {
+            "id": "90000014"
+          }
+        ],
+        "relevantIds": [
+          "90000016",
+          "90000010",
+          "90000009",
+          "90000014"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.8,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 819,
+      "embeddingLatencyMs": 697
+    },
+    {
+      "queryId": "q09",
+      "type": "cross_language",
+      "category": "CLOTH",
+      "expectedIds": [
+        "90000012"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000012",
+            "similarity": 0.7404384122339323
+          }
+        ],
+        "relevantIds": [
+          "90000012"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000012"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 610,
+      "embeddingLatencyMs": 477
+    },
+    {
+      "queryId": "q10",
+      "type": "paraphrase",
+      "category": "CLOTH",
+      "expectedIds": [
+        "90000011",
+        "90000015"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000011",
+            "similarity": 0.7098949410256461
+          },
+          {
+            "id": "90000015",
+            "similarity": 0.6415148614206
+          }
+        ],
+        "relevantIds": [
+          "90000011",
+          "90000015"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000011"
+          },
+          {
+            "id": "90000015"
+          },
+          {
+            "id": "90000009"
+          },
+          {
+            "id": "90000010"
+          },
+          {
+            "id": "90000012"
+          }
+        ],
+        "relevantIds": [
+          "90000011",
+          "90000015"
+        ],
+        "irrelevantIds": [
+          "90000009",
+          "90000010",
+          "90000012"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 825,
+      "embeddingLatencyMs": 689
+    },
+    {
+      "queryId": "q11",
+      "type": "english",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000017"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000017",
+            "similarity": 0.7717179115921954
+          },
+          {
+            "id": "90000020",
+            "similarity": 0.6650362947331766
+          },
+          {
+            "id": "90000021",
+            "similarity": 0.6376787364252081
+          }
+        ],
+        "relevantIds": [
+          "90000017"
+        ],
+        "irrelevantIds": [
+          "90000020",
+          "90000021"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000019"
+          },
+          {
+            "id": "90000020"
+          },
+          {
+            "id": "90000021"
+          },
+          {
+            "id": "90000022"
+          }
+        ],
+        "relevantIds": [
+          "90000017"
+        ],
+        "irrelevantIds": [
+          "90000019",
+          "90000020",
+          "90000021",
+          "90000022"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 535,
+      "embeddingLatencyMs": 398
+    },
+    {
+      "queryId": "q12",
+      "type": "cross_language",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000017",
+        "90000018"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000017",
+            "similarity": 0.7058694707559091
+          },
+          {
+            "id": "90000020",
+            "similarity": 0.6939071754844871
+          },
+          {
+            "id": "90000019",
+            "similarity": 0.6565436759708588
+          },
+          {
+            "id": "90000018",
+            "similarity": 0.6529452758474401
+          }
+        ],
+        "relevantIds": [
+          "90000017",
+          "90000018"
+        ],
+        "irrelevantIds": [
+          "90000020",
+          "90000019"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000017",
+          "90000018"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 584,
+      "embeddingLatencyMs": 452
+    },
+    {
+      "queryId": "q13",
+      "type": "cross_language",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000020"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000020",
+            "similarity": 0.6941891209228241
+          }
+        ],
+        "relevantIds": [
+          "90000020"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000020"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 557,
+      "embeddingLatencyMs": 409
+    },
+    {
+      "queryId": "q14",
+      "type": "paraphrase",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000021",
+        "90000017"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000021",
+            "similarity": 0.6831149277516703
+          }
+        ],
+        "relevantIds": [
+          "90000021"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000017"
+        ],
+        "precisionAt5": 0.2,
+        "recallAt5": 0.5,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000021"
+          },
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000018"
+          },
+          {
+            "id": "90000019"
+          },
+          {
+            "id": "90000020"
+          }
+        ],
+        "relevantIds": [
+          "90000021",
+          "90000017"
+        ],
+        "irrelevantIds": [
+          "90000018",
+          "90000019",
+          "90000020"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 676,
+      "embeddingLatencyMs": 536
+    },
+    {
+      "queryId": "q15",
+      "type": "paraphrase",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000018",
+        "90000024"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000018",
+            "similarity": 0.7008083377081037
+          },
+          {
+            "id": "90000024",
+            "similarity": 0.6802523277187715
+          }
+        ],
+        "relevantIds": [
+          "90000018",
+          "90000024"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000018"
+          },
+          {
+            "id": "90000021"
+          },
+          {
+            "id": "90000024"
+          },
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000019"
+          }
+        ],
+        "relevantIds": [
+          "90000018",
+          "90000024"
+        ],
+        "irrelevantIds": [
+          "90000021",
+          "90000017",
+          "90000019"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 497,
+      "embeddingLatencyMs": 360
+    },
+    {
+      "queryId": "q16",
+      "type": "cross_language",
+      "category": "TOYS",
+      "expectedIds": [
+        "90000026"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000026",
+            "similarity": 0.7250508109916873
+          }
+        ],
+        "relevantIds": [
+          "90000026"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000026"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 729,
+      "embeddingLatencyMs": 599
+    },
+    {
+      "queryId": "q17",
+      "type": "english",
+      "category": "TOYS",
+      "expectedIds": [
+        "90000027",
+        "90000025"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000027",
+            "similarity": 0.7306653735814517
+          },
+          {
+            "id": "90000025",
+            "similarity": 0.6707131398165147
+          },
+          {
+            "id": "90000032",
+            "similarity": 0.6412060048746813
+          }
+        ],
+        "relevantIds": [
+          "90000027",
+          "90000025"
+        ],
+        "irrelevantIds": [
+          "90000032"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000025"
+          },
+          {
+            "id": "90000027"
+          },
+          {
+            "id": "90000026"
+          },
+          {
+            "id": "90000028"
+          },
+          {
+            "id": "90000030"
+          }
+        ],
+        "relevantIds": [
+          "90000025",
+          "90000027"
+        ],
+        "irrelevantIds": [
+          "90000026",
+          "90000028",
+          "90000030"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 617,
+      "embeddingLatencyMs": 485
+    },
+    {
+      "queryId": "q18",
+      "type": "cross_language",
+      "category": "TOYS",
+      "expectedIds": [
+        "90000028"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000028",
+            "similarity": 0.7663403641339733
+          }
+        ],
+        "relevantIds": [
+          "90000028"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000028"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 510,
+      "embeddingLatencyMs": 380
+    },
+    {
+      "queryId": "q19",
+      "type": "paraphrase",
+      "category": "TOYS",
+      "expectedIds": [
+        "90000031"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000031",
+            "similarity": 0.6701794236349476
+          }
+        ],
+        "relevantIds": [
+          "90000031"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000031"
+          },
+          {
+            "id": "90000029"
+          },
+          {
+            "id": "90000032"
+          },
+          {
+            "id": "90000026"
+          },
+          {
+            "id": "90000028"
+          }
+        ],
+        "relevantIds": [
+          "90000031"
+        ],
+        "irrelevantIds": [
+          "90000029",
+          "90000032",
+          "90000026",
+          "90000028"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 611,
+      "embeddingLatencyMs": 479
+    },
+    {
+      "queryId": "q20",
+      "type": "english",
+      "category": "TOYS",
+      "expectedIds": [
+        "90000029"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000029",
+            "similarity": 0.6947730436084404
+          }
+        ],
+        "relevantIds": [
+          "90000029"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000029"
+          },
+          {
+            "id": "90000032"
+          },
+          {
+            "id": "90000026"
+          },
+          {
+            "id": "90000028"
+          },
+          {
+            "id": "90000031"
+          }
+        ],
+        "relevantIds": [
+          "90000029"
+        ],
+        "irrelevantIds": [
+          "90000032",
+          "90000026",
+          "90000028",
+          "90000031"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 541,
+      "embeddingLatencyMs": 408
+    },
+    {
+      "queryId": "q21",
+      "type": "no_match",
+      "category": "BOOK",
+      "expectedIds": [],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000008"
+          },
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000005"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000008",
+          "90000003",
+          "90000005"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": false
+      },
+      "semanticLatencyMs": 585,
+      "embeddingLatencyMs": 446
+    },
+    {
+      "queryId": "q22",
+      "type": "no_match",
+      "category": "ELECTRONIC",
+      "expectedIds": [],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000018"
+          },
+          {
+            "id": "90000019"
+          },
+          {
+            "id": "90000020"
+          },
+          {
+            "id": "90000021"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000017",
+          "90000018",
+          "90000019",
+          "90000020",
+          "90000021"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": false
+      },
+      "semanticLatencyMs": 609,
+      "embeddingLatencyMs": 485
+    },
+    {
+      "queryId": "q23",
+      "type": "no_match",
+      "category": "CLOTH",
+      "expectedIds": [],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "semanticLatencyMs": 618,
+      "embeddingLatencyMs": 496
+    },
+    {
+      "queryId": "q24",
+      "type": "no_match",
+      "category": "TOYS",
+      "expectedIds": [],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000026"
+          },
+          {
+            "id": "90000028"
+          },
+          {
+            "id": "90000029"
+          },
+          {
+            "id": "90000030"
+          },
+          {
+            "id": "90000031"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000026",
+          "90000028",
+          "90000029",
+          "90000030",
+          "90000031"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": false
+      },
+      "semanticLatencyMs": 625,
+      "embeddingLatencyMs": 477
+    },
+    {
+      "queryId": "q25",
+      "type": "cross_language",
+      "category": null,
+      "expectedIds": [
+        "90000004"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000004",
+            "similarity": 0.6946093542499785
+          },
+          {
+            "id": "90000003",
+            "similarity": 0.6676365909631929
+          }
+        ],
+        "relevantIds": [
+          "90000004"
+        ],
+        "irrelevantIds": [
+          "90000003"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000001"
+          },
+          {
+            "id": "90000002"
+          },
+          {
+            "id": "90000007"
+          },
+          {
+            "id": "90000012"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000003",
+          "90000001",
+          "90000002",
+          "90000007",
+          "90000012"
+        ],
+        "missedIds": [
+          "90000004"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 606,
+      "embeddingLatencyMs": 475
+    },
+    {
+      "queryId": "q26",
+      "type": "english",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000002"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000002",
+            "similarity": 0.6893249816778921
+          }
+        ],
+        "relevantIds": [
+          "90000002"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000002"
+          },
+          {
+            "id": "90000001"
+          },
+          {
+            "id": "90000007"
+          },
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000005"
+          }
+        ],
+        "relevantIds": [
+          "90000002"
+        ],
+        "irrelevantIds": [
+          "90000001",
+          "90000007",
+          "90000003",
+          "90000005"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 529,
+      "embeddingLatencyMs": 400
+    },
+    {
+      "queryId": "q27",
+      "type": "hindi",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000006"
+      ],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000006"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000004"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000004"
+        ],
+        "missedIds": [
+          "90000006"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 797,
+      "embeddingLatencyMs": 675
+    },
+    {
+      "queryId": "q28",
+      "type": "hindi",
+      "category": "CLOTH",
+      "expectedIds": [
+        "90000011",
+        "90000015"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000011",
+            "similarity": 0.7159873255924716
+          },
+          {
+            "id": "90000015",
+            "similarity": 0.661044660040193
+          }
+        ],
+        "relevantIds": [
+          "90000011",
+          "90000015"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.4,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000011",
+          "90000015"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 830,
+      "embeddingLatencyMs": 702
+    },
+    {
+      "queryId": "q29",
+      "type": "hindi",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000017"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000017",
+            "similarity": 0.7567984612921189
+          },
+          {
+            "id": "90000020",
+            "similarity": 0.6732932645946613
+          },
+          {
+            "id": "90000019",
+            "similarity": 0.6441527518077373
+          },
+          {
+            "id": "90000021",
+            "similarity": 0.6338336021510906
+          }
+        ],
+        "relevantIds": [
+          "90000017"
+        ],
+        "irrelevantIds": [
+          "90000020",
+          "90000019",
+          "90000021"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000017"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 611,
+      "embeddingLatencyMs": 449
+    },
+    {
+      "queryId": "q30",
+      "type": "paraphrase",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000022"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000022",
+            "similarity": 0.6752108919176831
+          }
+        ],
+        "relevantIds": [
+          "90000022"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000022"
+          }
+        ],
+        "relevantIds": [
+          "90000022"
+        ],
+        "irrelevantIds": [
+          "90000017"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 811,
+      "embeddingLatencyMs": 685
+    },
+    {
+      "queryId": "q31",
+      "type": "english",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000019"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000019",
+            "similarity": 0.7135382196875351
+          }
+        ],
+        "relevantIds": [
+          "90000019"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000019"
+          },
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000018"
+          },
+          {
+            "id": "90000020"
+          },
+          {
+            "id": "90000021"
+          }
+        ],
+        "relevantIds": [
+          "90000019"
+        ],
+        "irrelevantIds": [
+          "90000017",
+          "90000018",
+          "90000020",
+          "90000021"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 718,
+      "embeddingLatencyMs": 594
+    },
+    {
+      "queryId": "q32",
+      "type": "hindi",
+      "category": "TOYS",
+      "expectedIds": [
+        "90000030"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000030",
+            "similarity": 0.743734132758315
+          }
+        ],
+        "relevantIds": [
+          "90000030"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000030"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 684,
+      "embeddingLatencyMs": 563
+    },
+    {
+      "queryId": "q33",
+      "type": "cross_language",
+      "category": "TOYS",
+      "expectedIds": [
+        "90000032"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000032",
+            "similarity": 0.7050985204848045
+          },
+          {
+            "id": "90000029",
+            "similarity": 0.6483563458961905
+          },
+          {
+            "id": "90000028",
+            "similarity": 0.6455295402257194
+          }
+        ],
+        "relevantIds": [
+          "90000032"
+        ],
+        "irrelevantIds": [
+          "90000029",
+          "90000028"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000032"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 754,
+      "embeddingLatencyMs": 622
+    },
+    {
+      "queryId": "q34",
+      "type": "no_match",
+      "category": "BOOK",
+      "expectedIds": [],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000001"
+          },
+          {
+            "id": "90000002"
+          },
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000006"
+          },
+          {
+            "id": "90000007"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000001",
+          "90000002",
+          "90000003",
+          "90000006",
+          "90000007"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": false
+      },
+      "semanticLatencyMs": 539,
+      "embeddingLatencyMs": 400
+    },
+    {
+      "queryId": "q35",
+      "type": "no_match",
+      "category": "CLOTH",
+      "expectedIds": [],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000013"
+          },
+          {
+            "id": "90000009"
+          },
+          {
+            "id": "90000010"
+          },
+          {
+            "id": "90000011"
+          },
+          {
+            "id": "90000012"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000013",
+          "90000009",
+          "90000010",
+          "90000011",
+          "90000012"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": false
+      },
+      "semanticLatencyMs": 580,
+      "embeddingLatencyMs": 446
+    },
+    {
+      "queryId": "q36",
+      "type": "english",
+      "category": "BOOK",
+      "expectedIds": [
+        "90000007"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000007",
+            "similarity": 0.7307994602879069
+          }
+        ],
+        "relevantIds": [
+          "90000007"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000007"
+          },
+          {
+            "id": "90000001"
+          },
+          {
+            "id": "90000002"
+          },
+          {
+            "id": "90000003"
+          },
+          {
+            "id": "90000006"
+          }
+        ],
+        "relevantIds": [
+          "90000007"
+        ],
+        "irrelevantIds": [
+          "90000001",
+          "90000002",
+          "90000003",
+          "90000006"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 518,
+      "embeddingLatencyMs": 391
+    },
+    {
+      "queryId": "q37",
+      "type": "hindi",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000023"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000023",
+            "similarity": 0.7582110204619976
+          }
+        ],
+        "relevantIds": [
+          "90000023"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000023"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 606,
+      "embeddingLatencyMs": 490
+    },
+    {
+      "queryId": "q38",
+      "type": "english",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000019"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000019",
+            "similarity": 0.6761281034739748
+          }
+        ],
+        "relevantIds": [
+          "90000019"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000019"
+          },
+          {
+            "id": "90000020"
+          },
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000018"
+          },
+          {
+            "id": "90000021"
+          }
+        ],
+        "relevantIds": [
+          "90000019"
+        ],
+        "irrelevantIds": [
+          "90000020",
+          "90000017",
+          "90000018",
+          "90000021"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 530,
+      "embeddingLatencyMs": 405
+    },
+    {
+      "queryId": "q39",
+      "type": "hindi",
+      "category": "CLOTH",
+      "expectedIds": [
+        "90000016"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000016",
+            "similarity": 0.7841018075479775
+          },
+          {
+            "id": "90000010",
+            "similarity": 0.7067840662973082
+          },
+          {
+            "id": "90000014",
+            "similarity": 0.6868428782982564
+          },
+          {
+            "id": "90000009",
+            "similarity": 0.6734601787963873
+          }
+        ],
+        "relevantIds": [
+          "90000016"
+        ],
+        "irrelevantIds": [
+          "90000010",
+          "90000014",
+          "90000009"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000016"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 605,
+      "embeddingLatencyMs": 472
+    },
+    {
+      "queryId": "q40",
+      "type": "english",
+      "category": "ELECTRONIC",
+      "expectedIds": [
+        "90000024"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000024",
+            "similarity": 0.7212975141099384
+          },
+          {
+            "id": "90000018",
+            "similarity": 0.6799378371493044
+          }
+        ],
+        "relevantIds": [
+          "90000024"
+        ],
+        "irrelevantIds": [
+          "90000018"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000018"
+          },
+          {
+            "id": "90000024"
+          },
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000019"
+          },
+          {
+            "id": "90000020"
+          }
+        ],
+        "relevantIds": [
+          "90000024"
+        ],
+        "irrelevantIds": [
+          "90000018",
+          "90000017",
+          "90000019",
+          "90000020"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 613,
+      "embeddingLatencyMs": 475
+    },
+    {
+      "queryId": "q41",
+      "type": "hindi",
+      "category": "TOYS",
+      "expectedIds": [
+        "90000027"
+      ],
+      "semantic": {
+        "results": [
+          {
+            "id": "90000027",
+            "similarity": 0.7675678218987296
+          }
+        ],
+        "relevantIds": [
+          "90000027"
+        ],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0.2,
+        "recallAt5": 1,
+        "noMatchCorrect": null
+      },
+      "keyword": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [
+          "90000027"
+        ],
+        "precisionAt5": 0,
+        "recallAt5": 0,
+        "noMatchCorrect": null
+      },
+      "semanticLatencyMs": 520,
+      "embeddingLatencyMs": 384
+    },
+    {
+      "queryId": "q42",
+      "type": "no_match",
+      "category": "TOYS",
+      "expectedIds": [],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000026"
+          },
+          {
+            "id": "90000028"
+          },
+          {
+            "id": "90000029"
+          },
+          {
+            "id": "90000030"
+          },
+          {
+            "id": "90000031"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000026",
+          "90000028",
+          "90000029",
+          "90000030",
+          "90000031"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": false
+      },
+      "semanticLatencyMs": 601,
+      "embeddingLatencyMs": 480
+    },
+    {
+      "queryId": "q43",
+      "type": "no_match",
+      "category": "ELECTRONIC",
+      "expectedIds": [],
+      "semantic": {
+        "results": [],
+        "relevantIds": [],
+        "irrelevantIds": [],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": true
+      },
+      "keyword": {
+        "results": [
+          {
+            "id": "90000017"
+          },
+          {
+            "id": "90000018"
+          },
+          {
+            "id": "90000019"
+          },
+          {
+            "id": "90000020"
+          },
+          {
+            "id": "90000021"
+          }
+        ],
+        "relevantIds": [],
+        "irrelevantIds": [
+          "90000017",
+          "90000018",
+          "90000019",
+          "90000020",
+          "90000021"
+        ],
+        "missedIds": [],
+        "precisionAt5": 0,
+        "recallAt5": null,
+        "noMatchCorrect": false
+      },
+      "semanticLatencyMs": 613,
+      "embeddingLatencyMs": 490
+    }
+  ]
+}
