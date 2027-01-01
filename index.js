@@ -7,6 +7,9 @@ import jwt from "jsonwebtoken";
 import { pathToFileURL } from "node:url";
 import { GraphQLError } from "graphql";
 import { improvePostContent as improveWithAI, suggestPostCategory as suggestCategoryWithAI, moderatePostContent as moderateWithAI } from "./aiService.js";
+import { createDatabasePool } from "./db/pool.js";
+import { createPostsInternalClient } from "./services/postsInternalClient.js";
+import { createSemanticSearchService } from "./services/semanticSearchService.js";
 
 const typeDefs = `#graphql
   enum ContentLanguage {
@@ -84,8 +87,36 @@ const typeDefs = `#graphql
     metrics: AIUsageMetrics!
   }
 
+  type SemanticSearchPost {
+    id: ID!
+    title: String!
+    description: String!
+    category: PostCategory!
+    imageUrl: String
+    location: String
+    createdAt: String
+    updatedAt: String
+    similarity: Float!
+  }
+
+  type SemanticSearchMetrics {
+    latencyMs: Int!
+    embeddingLatencyMs: Int
+    inputTokens: Int
+  }
+
+  type SemanticSearchResponse {
+    results: [SemanticSearchPost!]!
+    metrics: SemanticSearchMetrics!
+  }
+
   type Query {
     health: String!
+    searchPosts(
+      query: String!
+      category: PostCategory
+      limit: Int = 10
+    ): SemanticSearchResponse!
   }
 
   type Mutation {
@@ -106,6 +137,45 @@ const typeDefs = `#graphql
 const resolvers = {
   Query: {
     health: () => "GoodSharing AI Service is healthy",
+
+    searchPosts: async (_, args, context) => {
+      if (!context?.user) {
+        throw new GraphQLError("Unauthorized", {
+          extensions: { code: "UNAUTHENTICATED" },
+        });
+      }
+
+      if (!context.semanticSearchService) {
+        throw new GraphQLError("Semantic search is unavailable", {
+          extensions: { code: "SEARCH_SERVICE_UNAVAILABLE" },
+        });
+      }
+
+      try {
+        return await context.semanticSearchService.searchPosts({
+          ...args,
+          bearerToken: context.bearerToken,
+        });
+      } catch (error) {
+        const code = [
+          "BAD_USER_INPUT",
+          "UNAUTHENTICATED",
+          "EMBEDDING_INVALID_RESPONSE",
+          "EMBEDDING_PROVIDER_ERROR",
+          "SEARCH_DATABASE_ERROR",
+          "POSTS_SERVICE_UNAVAILABLE",
+        ].includes(error.code)
+          ? error.code
+          : "SEARCH_SERVICE_ERROR";
+
+        throw new GraphQLError(
+          code === "SEARCH_SERVICE_ERROR"
+            ? "Semantic search request failed"
+            : error.message,
+          { extensions: { code } },
+        );
+      }
+    },
   },
 
   Mutation: {
@@ -262,8 +332,23 @@ const server = new ApolloServer({
 export async function startServer({
   port = Number(process.env.PORT) || 4004,
   moderatePostContent = moderateWithAI,
+  semanticSearchService,
+  createPool = createDatabasePool,
 } = {}) {
+  let ownedPool;
+  let activeSemanticSearchService = semanticSearchService;
+
   try {
+    if (!activeSemanticSearchService) {
+      ownedPool = createPool();
+      const postsClient = createPostsInternalClient();
+
+      activeSemanticSearchService = createSemanticSearchService({
+        pool: ownedPool,
+        postsClient,
+      });
+    }
+
     await server.start();
 
     app.get("/health", (req, res) => {
@@ -291,7 +376,12 @@ export async function startServer({
           try {
             const token = authHeader.replace(/^Bearer\s+/i, "");
             const user = jwt.verify(token, process.env.JWT_SECRET);
-            return { user, moderatePostContent };
+            return {
+              user,
+              moderatePostContent,
+              semanticSearchService: activeSemanticSearchService,
+              bearerToken: token,
+            };
           } catch {
             return { user: null };
           }
@@ -317,10 +407,23 @@ export async function startServer({
         });
 
         await server.stop();
+
+        if (ownedPool) {
+          await ownedPool.end();
+        }
       },
     };
   } catch (error) {
     console.error("Failed to start AI Service.");
+
+    if (ownedPool) {
+      try {
+        await ownedPool.end();
+      } catch {
+        console.error("Failed to close AI Service database pool after startup failure.");
+      }
+    }
+
     throw error;
   }
 }

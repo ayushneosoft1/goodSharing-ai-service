@@ -1,0 +1,460 @@
+{
+  "datasetVersion": "1.0",
+  "description": "Synthetic-only GS-AI-004 retrieval evaluation corpus. Expected relevant IDs are defined before evaluation.",
+  "posts": [
+    {
+      "id": "90000001",
+      "title": "Class 10 Mathematics NCERT Textbook",
+      "description": "NCERT mathematics textbook for grade 10 students, covering algebra, geometry, trigonometry and board exam exercises.",
+      "category": "BOOK"
+    },
+    {
+      "id": "90000002",
+      "title": "Class 10 Science Guide",
+      "description": "Study guide for secondary school science with physics, chemistry, biology explanations and practice questions.",
+      "category": "BOOK"
+    },
+    {
+      "id": "90000003",
+      "title": "Beginner English Grammar Book",
+      "description": "English grammar lessons, vocabulary building and writing exercises for school students.",
+      "category": "BOOK"
+    },
+    {
+      "id": "90000004",
+      "title": "हिंदी व्याकरण अभ्यास पुस्तक",
+      "description": "विद्यार्थियों के लिए हिंदी व्याकरण की पुस्तक, जिसमें संज्ञा, सर्वनाम, क्रिया और अभ्यास प्रश्न शामिल हैं।",
+      "category": "BOOK",
+      "language": "hindi"
+    },
+    {
+      "id": "90000005",
+      "title": "Competitive Exam Mathematics",
+      "description": "Mathematics practice book with arithmetic, reasoning and quantitative aptitude questions.",
+      "category": "BOOK"
+    },
+    {
+      "id": "90000006",
+      "title": "Children's Story Collection",
+      "description": "Illustrated short stories and reading activities for children aged eight to twelve.",
+      "category": "BOOK"
+    },
+    {
+      "id": "90000007",
+      "title": "Class 8 Social Studies Textbook",
+      "description": "History, geography and civics textbook for middle school learners.",
+      "category": "BOOK"
+    },
+    {
+      "id": "90000008",
+      "title": "Basic Computer Learning Book",
+      "description": "A beginner guide to computer fundamentals, internet usage and office applications.",
+      "category": "BOOK"
+    },
+    {
+      "id": "90000009",
+      "title": "Warm Winter Jacket for Kids",
+      "description": "Insulated winter jacket for children, suitable for cold weather and outdoor use.",
+      "category": "CLOTH"
+    },
+    {
+      "id": "90000010",
+      "title": "Woollen Sweater for Child",
+      "description": "Soft warm wool sweater for boys and girls during the winter season.",
+      "category": "CLOTH"
+    },
+    {
+      "id": "90000011",
+      "title": "Cotton Summer T-Shirt",
+      "description": "Lightweight breathable cotton T-shirt for everyday summer wear.",
+      "category": "CLOTH"
+    },
+    {
+      "id": "90000012",
+      "title": "Girls School Uniform",
+      "description": "School uniform set for girls including shirt and skirt for daily classes.",
+      "category": "CLOTH"
+    },
+    {
+      "id": "90000013",
+      "title": "Men's Raincoat",
+      "description": "Waterproof raincoat for adults for monsoon travel and rainy weather.",
+      "category": "CLOTH"
+    },
+    {
+      "id": "90000014",
+      "title": "Baby Woollen Cap",
+      "description": "Warm knitted cap for infants to protect their head in cold weather.",
+      "category": "CLOTH"
+    },
+    {
+      "id": "90000015",
+      "title": "Traditional Cotton Kurta",
+      "description": "Comfortable traditional cotton kurta for festive and casual occasions.",
+      "category": "CLOTH"
+    },
+    {
+      "id": "90000016",
+      "title": "Winter Gloves for Children",
+      "description": "Warm woollen gloves for kids to keep their hands protected in winter.",
+      "category": "CLOTH"
+    },
+    {
+      "id": "90000017",
+      "title": "Laptop for Online Classes",
+      "description": "Laptop suitable for students attending online classes, video meetings and basic study work.",
+      "category": "ELECTRONIC"
+    },
+    {
+      "id": "90000018",
+      "title": "Desktop Computer Set",
+      "description": "Desktop PC with monitor, keyboard and mouse for home and educational use.",
+      "category": "ELECTRONIC"
+    },
+    {
+      "id": "90000019",
+      "title": "Android Smartphone",
+      "description": "Smartphone for communication, apps, browsing and online learning.",
+      "category": "ELECTRONIC"
+    },
+    {
+      "id": "90000020",
+      "title": "Wireless WiFi Router",
+      "description": "Wireless internet router for reliable home connectivity and online study.",
+      "category": "ELECTRONIC"
+    },
+    {
+      "id": "90000021",
+      "title": "Bluetooth Headphones",
+      "description": "Wireless headphones with microphone for online meetings, lessons and music.",
+      "category": "ELECTRONIC"
+    },
+    {
+      "id": "90000022",
+      "title": "Scientific Calculator",
+      "description": "Electronic calculator for school mathematics, science and engineering calculations.",
+      "category": "ELECTRONIC"
+    },
+    {
+      "id": "90000023",
+      "title": "LED Study Table Lamp",
+      "description": "Energy efficient LED desk lamp for reading and studying at night.",
+      "category": "ELECTRONIC"
+    },
+    {
+      "id": "90000024",
+      "title": "USB Keyboard and Mouse",
+      "description": "Wired computer keyboard and mouse set for desktop computer users.",
+      "category": "ELECTRONIC"
+    },
+    {
+      "id": "90000025",
+      "title": "Building Blocks Toy Set",
+      "description": "Colourful construction blocks that help young children develop creativity and problem solving.",
+      "category": "TOYS"
+    },
+    {
+      "id": "90000026",
+      "title": "Remote Control Toy Car",
+      "description": "Battery powered remote control car for children to play indoors and outdoors.",
+      "category": "TOYS"
+    },
+    {
+      "id": "90000027",
+      "title": "Wooden Educational Puzzle",
+      "description": "Wooden shape and number puzzle that supports early learning and logical thinking.",
+      "category": "TOYS"
+    },
+    {
+      "id": "90000028",
+      "title": "Soft Teddy Bear",
+      "description": "Soft plush teddy bear toy for toddlers and young children.",
+      "category": "TOYS"
+    },
+    {
+      "id": "90000029",
+      "title": "Kids Toy Train Set",
+      "description": "Toy railway train set with tracks and small train for imaginative play.",
+      "category": "TOYS"
+    },
+    {
+      "id": "90000030",
+      "title": "Children's Cricket Bat Set",
+      "description": "Lightweight plastic cricket bat and ball set designed for children.",
+      "category": "TOYS"
+    },
+    {
+      "id": "90000031",
+      "title": "Art and Craft Kit for Kids",
+      "description": "Children's creative kit with crayons, coloured paper, stickers and drawing materials.",
+      "category": "TOYS"
+    },
+    {
+      "id": "90000032",
+      "title": "Musical Learning Toy",
+      "description": "Interactive musical toy for toddlers with buttons, sounds and basic learning activities.",
+      "category": "TOYS"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "query": "Class 10 maths textbook for board exam preparation",
+      "type": "english",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000001"
+      ],
+      "justification": "Direct English request for grade 10 mathematics textbook."
+    },
+    {
+      "id": "q02",
+      "query": "Need a book to learn English grammar",
+      "type": "english",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000003"
+      ],
+      "justification": "English grammar learning resource."
+    },
+    {
+      "id": "q03",
+      "query": "कक्षा दसवीं की गणित की किताब चाहिए",
+      "type": "cross_language",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000001"
+      ],
+      "justification": "Hindi request for a class 10 mathematics book.",
+      "language": "hindi"
+    },
+    {
+      "id": "q04",
+      "query": "बच्चों के लिए हिंदी व्याकरण की अभ्यास पुस्तक",
+      "type": "hindi",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000004"
+      ],
+      "justification": "Hindi request for a children's Hindi grammar workbook.",
+      "language": "hindi"
+    },
+    {
+      "id": "q05",
+      "query": "Grade ten maths book with algebra and geometry",
+      "type": "paraphrase",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000001"
+      ],
+      "justification": "Paraphrases the class 10 mathematics textbook request."
+    },
+    {
+      "id": "q06",
+      "query": "A beginner wants to understand computers using a guide",
+      "type": "paraphrase",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [
+        "90000008"
+      ],
+      "justification": "Paraphrases the beginner computer learning book request."
+    },
+    {
+      "id": "q07",
+      "query": "बच्चों के लिए सर्दियों में पहनने वाला गर्म जैकेट",
+      "type": "cross_language",
+      "category": "CLOTH",
+      "expectedRelevantPostIds": [
+        "90000009",
+        "90000010"
+      ],
+      "justification": "Hindi request for warm winter clothing for children.",
+      "language": "hindi"
+    },
+    {
+      "id": "q08",
+      "query": "Winter clothes to keep my child warm",
+      "type": "english",
+      "category": "CLOTH",
+      "expectedRelevantPostIds": [
+        "90000009",
+        "90000010",
+        "90000014",
+        "90000016"
+      ],
+      "justification": "Broad English request for children's winter clothing."
+    },
+    {
+      "id": "q09",
+      "query": "लड़की के स्कूल के लिए यूनिफॉर्म",
+      "type": "cross_language",
+      "category": "CLOTH",
+      "expectedRelevantPostIds": [
+        "90000012"
+      ],
+      "justification": "Hindi request for a girls' school uniform.",
+      "language": "hindi"
+    },
+    {
+      "id": "q10",
+      "query": "Light cotton clothes for hot summer days",
+      "type": "paraphrase",
+      "category": "CLOTH",
+      "expectedRelevantPostIds": [
+        "90000011",
+        "90000015"
+      ],
+      "justification": "Paraphrases lightweight summer cotton clothing."
+    },
+    {
+      "id": "q11",
+      "query": "I need a laptop for attending online school classes",
+      "type": "english",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000017"
+      ],
+      "justification": "Direct request for a laptop for online education."
+    },
+    {
+      "id": "q12",
+      "query": "ऑनलाइन पढ़ाई के लिए कंप्यूटर चाहिए",
+      "type": "cross_language",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000017",
+        "90000018"
+      ],
+      "justification": "Hindi request for a computer for online study.",
+      "language": "hindi"
+    },
+    {
+      "id": "q13",
+      "query": "घर में इंटरनेट चलाने के लिए वाईफाई राउटर",
+      "type": "cross_language",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000020"
+      ],
+      "justification": "Hindi request for a home WiFi router.",
+      "language": "hindi"
+    },
+    {
+      "id": "q14",
+      "query": "Device for video lessons and remote meetings with a microphone",
+      "type": "paraphrase",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000021",
+        "90000017"
+      ],
+      "justification": "Paraphrases devices useful for online lessons and meetings."
+    },
+    {
+      "id": "q15",
+      "query": "A computer setup with screen and typing accessories",
+      "type": "paraphrase",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [
+        "90000018",
+        "90000024"
+      ],
+      "justification": "Paraphrases a desktop computer and its accessories."
+    },
+    {
+      "id": "q16",
+      "query": "बच्चों के खेलने के लिए रिमोट वाली कार",
+      "type": "cross_language",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [
+        "90000026"
+      ],
+      "justification": "Hindi request for a remote control toy car.",
+      "language": "hindi"
+    },
+    {
+      "id": "q17",
+      "query": "Educational toys that help children learn numbers and shapes",
+      "type": "english",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [
+        "90000027",
+        "90000025"
+      ],
+      "justification": "English request for educational puzzles and learning toys."
+    },
+    {
+      "id": "q18",
+      "query": "छोटे बच्चे के लिए मुलायम टेडी बियर",
+      "type": "cross_language",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [
+        "90000028"
+      ],
+      "justification": "Hindi request for a soft teddy bear for a young child.",
+      "language": "hindi"
+    },
+    {
+      "id": "q19",
+      "query": "Creative drawing and colouring activities for kids",
+      "type": "paraphrase",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [
+        "90000031"
+      ],
+      "justification": "Paraphrases the children's art and craft kit."
+    },
+    {
+      "id": "q20",
+      "query": "I am looking for a toy railway with tracks",
+      "type": "english",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [
+        "90000029"
+      ],
+      "justification": "Direct English request for a toy train set."
+    },
+    {
+      "id": "q21",
+      "query": "A book about ancient Roman architecture",
+      "type": "no_match",
+      "category": "BOOK",
+      "expectedRelevantPostIds": [],
+      "justification": "No post in the synthetic corpus covers this subject."
+    },
+    {
+      "id": "q22",
+      "query": "Need a refrigerator for storing vegetables",
+      "type": "no_match",
+      "category": "ELECTRONIC",
+      "expectedRelevantPostIds": [],
+      "justification": "No refrigerator listing exists in the synthetic corpus."
+    },
+    {
+      "id": "q23",
+      "query": "मुझे बारिश में पहनने के लिए जूते चाहिए",
+      "type": "no_match",
+      "category": "CLOTH",
+      "expectedRelevantPostIds": [],
+      "justification": "No footwear listing exists in the synthetic corpus."
+    },
+    {
+      "id": "q24",
+      "query": "A telescope for watching distant planets",
+      "type": "no_match",
+      "category": "TOYS",
+      "expectedRelevantPostIds": [],
+      "justification": "No telescope listing exists in the synthetic corpus."
+    },
+    {
+      "id": "q25",
+      "query": "Hindi grammar workbook for school students",
+      "type": "cross_language",
+      "language": "english",
+      "expectedRelevantPostIds": [
+        "90000004"
+      ],
+      "justification": "English query should retrieve the Hindi-language grammar workbook."
+    }
+  ]
+}
